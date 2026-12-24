@@ -34,16 +34,31 @@ def generated_files(root):
             for directory in GENERATED for path in (root / directory).rglob("*") if path.is_file()}
 
 
+def build(output, *options, sources=REPO):
+    run([sys.executable, str(sources / "tools/build.py"), *options, str(output)], output.parent, sources)
+    return generated_files(output)
+
+
 def check_rebuild():
     with temporary_directory() as directory:
-        output = Path(directory, "build")
-        run([sys.executable, str(REPO / "tools/build.py"), str(output)], directory, REPO)
-        built = generated_files(output)
+        built = build(Path(directory, "build"))
     present = generated_files(REPO)
     tracked = set(run(["git", "ls-files", "-z", "--", *GENERATED], REPO, REPO).split("\0")) - {""}
     errors = [f"{path}: differs from a rebuild" for path in sorted(built.keys() | present.keys())
               if built.get(path) != present.get(path)]
     return errors + [f"{path}: tracked, but only branch release holds generated files" for path in sorted(tracked)]
+
+
+def check_version():
+    with temporary_directory() as directory:
+        plain = build(Path(directory, "plain"))
+        versioned = build(Path(directory, "versioned"), "--version", "1.2.3")
+    for package in PACKAGES:
+        path = f"plugins/{package.harness}/orch/.{package.harness}-plugin/plugin.json"
+        expected = {**json.loads(plain.pop(path)), "version": "1.2.3"}
+        if "version" in json.loads(generated_files(REPO)[path]) or json.loads(versioned.pop(path)) != expected:
+            return [f"{path}: the version is not the only difference"]
+    return [] if plain == versioned else ["a build with a version differs outside plugin.json"]
 
 
 def check_texts():
@@ -120,7 +135,7 @@ def check_differences():
         errors.append(f"{path}: only in the {'Claude' if path in claude else 'Codex'} package")
     for path in sorted(claude.keys() & codex.keys()):
         if path == "hooks/hooks.json":
-            # The hook script takes the harness name as its first argument.
+            # Each hook script takes the harness name as its first argument.
             same = json.loads(claude[path]) == json.loads(codex[path].replace('.sh\\" codex ', '.sh\\" claude '))
             found = [] if same else ["differs in more than the harness argument"]
         elif path.startswith("skills/"):

@@ -18,6 +18,22 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "matcher": "startup|resume|clear|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/start-updates.sh\" @HARNESS@ messages",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/start-updates.sh\" @HARNESS@ request",
+            "async": true,
+            "timeout": 15
+          }
+        ]
       }
     ],
     "SubagentStart": [

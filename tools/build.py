@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Generates the plugin packages and marketplace manifests from src/.
 
-Usage: build.py [OUTPUT_ROOT]   (default: this repository)
+Usage: build.py [--version X.Y.Z] [OUTPUT_ROOT]   (default: this repository)
 
 Under OUTPUT_ROOT writes plugins/<harness>/<plugin>/ and both marketplace manifests,
 and removes every other file under each package directory.
+The version goes into both plugin manifests; without it they hold none.
 
 Source text conventions:
   `<name>`              name of a packaged skill or agent -> the name the target harness registers
   contract `<name>`     orchestration file name, kept as written; the same for scenario `<name>`
   <!-- harness: X -->   lines up to <!-- /harness --> go only into the package of harness X
 """
+import argparse
 import json
 import re
 import sys
@@ -114,9 +116,12 @@ class Package:
         escaped = body.replace("\\", "\\\\").replace('"""', '""\\"')
         return f"{registered}.toml", "\n".join([*lines, f'developer_instructions = """\n{escaped}"""', ""])
 
-    def files(self, agents):
-        files = {Path(f".{self.harness}-plugin/plugin.json"): manifest(
-            {key: self.plugin[key] for key in ("name", "description")})}
+    def plugin_manifest(self, version):
+        data = {key: self.plugin[key] for key in ("name", "description", "repository")}
+        return manifest(data if version is None else {**data, "version": version})
+
+    def files(self, agents, version):
+        files = {Path(f".{self.harness}-plugin/plugin.json"): self.plugin_manifest(version)}
         for name in LICENSE_FILES:
             files[Path(name)] = (REPO / name).read_text(encoding="utf-8")
         for skill in self.skills:
@@ -174,7 +179,7 @@ def require_set(kind, found, listed):
                          f"not listed {sorted(found - listed)}, missing {sorted(listed - found)}")
 
 
-def generate():
+def generate(version=None):
     plugin = tomllib.loads((SRC / "plugin.toml").read_text(encoding="utf-8"))
     agents = tomllib.loads((SRC / "agents" / "agents.toml").read_text(encoding="utf-8"))
     require_set("skill groups", plugin["skills"], ("shared", *HARNESSES))
@@ -185,7 +190,7 @@ def generate():
     packages = {harness: Package(plugin, harness) for harness in HARNESSES}
     files = marketplaces(plugin, packages)
     for package in packages.values():
-        files |= package.files(agents)
+        files |= package.files(agents, version)
     return packages, files
 
 
@@ -205,12 +210,13 @@ def write(output, packages, files):
 
 
 def main(argv):
-    if len(argv) > 1:
-        print(__doc__, file=sys.stderr)
-        return 2
-    output = Path(argv[0]).resolve() if argv else REPO
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--version")
+    parser.add_argument("output", metavar="OUTPUT_ROOT", nargs="?", type=Path, default=REPO)
+    options = parser.parse_args(argv)
+    output = options.output.resolve()
     try:
-        packages, files = generate()
+        packages, files = generate(options.version)
     except BuildError as error:
         print(f"build: {error}", file=sys.stderr)
         return 1

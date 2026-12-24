@@ -1,6 +1,6 @@
 ---
 name: harness-config
-description: "Change the agent harness's own settings when the user asks: name the scratch directory (.tmp.agent), globally or for a project, and connect, change or disconnect an external review agent. Not for product configuration or the settings of Claude Code or Codex themselves."
+description: "Change the agent harness's own settings when the user asks: name the scratch directory (.tmp.agent), globally or for a project, turn the plugin's update check on or off, and connect, change or disconnect an external review agent. Not for product configuration or the settings of Claude Code or Codex themselves."
 ---
 
 # Harness config
@@ -32,6 +32,14 @@ description: "Change the agent harness's own settings when the user asks: name t
 - Verify a scratch change with `python3 <plugin root>/scripts/harness-config.py scratch-name <worktree-root>`.
 - Scratch name changed in the current session -> the new name replaces the one the start hook stated.
 - Leave existing scratch directories in place: unfinished tasks keep their recorded paths.
+
+## Update check
+
+| Key | Meaning | Default |
+|---|---|---|
+| `[updates] check` | `true` or `false`: whether a released plugin asks its repository for the latest release, at most once a day in each harness, and announces a newer one at session start | `true` |
+
+- Plugin installed from a local build has no version -> it checks for no updates, whatever `[updates] check` says.
 
 ## External review
 

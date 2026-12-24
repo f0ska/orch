@@ -99,20 +99,32 @@ def cases(package, plugin_root, configuration):
     ]
 
 
-def emitted(handlers, event, fields, plugin_root, configuration, repository):
-    payload = {"session_id": "s1", "hook_event_name": event, "cwd": str(repository), **fields}
-    contexts = []
+def outputs(event, fields, plugin_root, home, cwd, *, background=False, environment=None):
+    """The parsed outputs of the synchronous handlers of an event, or of its background ones; without the empty ones."""
+    payload = {"session_id": "s1", "hook_event_name": event, "cwd": str(cwd), **fields}
+    matched = fields["source"] if event == "SessionStart" else fields["agent_type"]
+    handlers = json.loads((plugin_root / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"]
+    found = []
     for group in handlers[event]:
-        if "matcher" in group and not re.search(group["matcher"], fields.get("agent_type", "")):
+        if not re.fullmatch(group.get("matcher", ".*"), matched):
             continue
         for handler in group["hooks"]:
-            output = run(["bash", "-c", handler["command"]], configuration.home, configuration.home,
-                         stdin=json.dumps(payload), environment={"CLAUDE_PLUGIN_ROOT": str(plugin_root)})
-            if output:
-                specific = json.loads(output)["hookSpecificOutput"]
-                if specific["hookEventName"] != event:
-                    raise CheckFailure(f"hookEventName {specific['hookEventName']!r} for {event}")
-                contexts.append(specific["additionalContext"])
+            if handler.get("async", False) == background:
+                found.append(run(["bash", "-c", handler["command"]], home, home, stdin=json.dumps(payload), environment={
+                    "CLAUDE_PLUGIN_ROOT": str(plugin_root), "CLAUDE_PLUGIN_DATA": str(home / "plugin-data"),
+                    **(environment or {})}))
+    return [json.loads(output) for output in found if output]
+
+
+def emitted(event, fields, plugin_root, configuration, repository):
+    contexts = []
+    for output in outputs(event, fields, plugin_root, configuration.home, repository):
+        if output.keys() == {"systemMessage"}:
+            continue
+        specific = output["hookSpecificOutput"]
+        if specific["hookEventName"] != event:
+            raise CheckFailure(f"hookEventName {specific['hookEventName']!r} for {event}")
+        contexts.append(specific["additionalContext"])
     return contexts
 
 
@@ -149,12 +161,11 @@ def check():
         for package, letter in zip(PACKAGES, "pq"):
             plugin_root = path_of_supported_length(directory, letter)
             shutil.copytree(package.root, plugin_root)
-            handlers = json.loads((plugin_root / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"]
             for configuration in homes:
                 for name, event, fields, expected in cases(package, plugin_root, configuration):
                     runs.append((f"{package.harness}, {configuration.home.name} config, {name}", expected, package,
                                  (plugin_root, repository, configuration.home),
-                                 pool.submit(emitted, handlers, event, fields, plugin_root, configuration, repository)))
+                                 pool.submit(emitted, event, fields, plugin_root, configuration, repository)))
         for where, expected, package, paths, future in runs:
             try:
                 found = context_errors(future.result(), expected, package, paths)

@@ -2,23 +2,18 @@ name: release
 
 on:
   push:
-    branches: [main]
+    branches: [master]
+    # Every tag, so that one of a wrong form fails visibly.
+    tags: ["**"]
   pull_request:
 
-concurrency:
-  group: release-${{ github.ref }}
+permissions:
+  contents: read
 
 jobs:
-  packages:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: write
-    env:
-      GIT_AUTHOR_NAME: github-actions[bot]
-      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-      GIT_COMMITTER_NAME: github-actions[bot]
-      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -29,5 +24,29 @@ jobs:
           node-version: "24"
       - run: npm install --global @anthropic-ai/claude-code@2.1.358 @openai/codex@0.180.0
       - run: python3 tools/check.py
-      - if: github.event_name == 'push'
-        run: tools/publish-release.sh "$GITHUB_SHA"
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # One publication at a time, for all tags together; by default GitHub cancels a waiting one when another arrives.
+    concurrency:
+      group: publish-release
+      queue: max
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: tools/publish-release.sh "$GITHUB_REF_NAME"

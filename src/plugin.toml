@@ -1,6 +1,7 @@
 name = "orch"
-# No version: Claude Code keeps an installed copy while the version is unchanged, and without one follows the commit.
+# No version: it comes only from the release tag, and a build without one writes none.
 description = "Agent orchestration: Root scenarios and contracts, method skills, and the advisor, explorer, reviewer, verifier and worker agents."
+repository = "https://github.com/f0ska/orch"
 
 agents = ["advisor", "explorer", "reviewer", "verifier", "worker"]
 

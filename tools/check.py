@@ -12,19 +12,24 @@ from concurrent.futures import ThreadPoolExecutor
 sys.dont_write_bytecode = True
 
 import build  # noqa: E402
-from checks import dependencies, hooks, installed, packages  # noqa: E402
+from checks import agents, dependencies, hooks, installed, packages, release, updates  # noqa: E402
 from checks.repository import CheckFailure  # noqa: E402
 
 CHECKS = {
     "packages equal a second build and are untracked": packages.check_rebuild,
+    "build with a version": packages.check_version,
     "names, paths and scripts in the packages": packages.check_texts,
     "differences between the packages": packages.check_differences,
     "dependency graph of the sources": dependencies.check,
     "start hooks with fixture payloads": hooks.check,
+    "update notice and request with a loopback server": updates.check,
+    "codex agents kept current by the start handler": agents.check,
     "claude validation": installed.check_claude_validation,
     "claude installation and real start": installed.check_claude,
     "codex installation and real start": installed.check_codex,
+    "claude and codex installation with a version": installed.check_version,
     "install.sh: installation, update and removal": installed.check_installer,
+    "publish-release.sh with a local origin and a stub gh": release.check,
 }
 
 

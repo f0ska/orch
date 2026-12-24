@@ -5,7 +5,9 @@ import shutil
 from contextlib import contextmanager
 from pathlib import Path
 
+from .agents import agent_files
 from .contexts import ROOT_INTRODUCTION, boundaries_context, root_context, scratch_line
+from .packages import build
 from .repository import CLAUDE, CODEX, REPO, git_repository, run, temporary_directory
 from .stub_model import stub_model
 
@@ -52,16 +54,41 @@ def check_codex():
     with isolation() as isolated, stub_model(CODEX.agent_prefix + SPAWNED_AGENT) as (url, requests):
         isolated.run("codex", "plugin", "marketplace", "add", str(REPO))
         isolated.run("codex", "plugin", "add", "orch@orch")
-        shutil.copytree(CODEX.root / "agents", isolated.codex / "agents")
         prompt = "\n".join(strings(json.loads(isolated.run("codex", "debug", "prompt-input", "Start."))))
         listed = set(re.findall(r"^- (orch:[\w-]+):", prompt, re.MULTILINE))
         errors = [f"skill list of Codex and the package differ in {name}"
                   for name in sorted(listed ^ {f"orch:{name}" for name in CODEX.skills})]
         provider = f'{{name="stub",base_url="{url}/v1",wire_api="responses"}}'
-        # Codex skips the hooks of a plugin the user has not trusted.
-        isolated.run("codex", "exec", "--dangerously-bypass-hook-trust", "-c", 'model_provider="stub"',
-                     "-c", f"model_providers.stub={provider}", "Start.")
+
+        def start():
+            # Codex skips the hooks of a plugin the user has not trusted.
+            isolated.run("codex", "exec", "--dangerously-bypass-hook-trust", "-c", 'model_provider="stub"',
+                         "-c", f"model_providers.stub={provider}", "Start.")
+
+        start()  # its hook installs the agents, which Codex reads only at the next start
+        if agent_files(isolated.codex / "agents") != agent_files(CODEX.root / "agents"):
+            errors.append("the first start did not install the packaged agents")
+        requests.clear()
+        start()
         return errors + start_errors(CODEX, requests, isolated.repository)
+
+
+def check_version():
+    """Both harnesses install the packages built with a version and report it."""
+    with isolation() as isolated:
+        output = isolated.home / "orch"
+        build(output, "--version", "1.2.3")
+        for target in (output, output / "plugins/claude/orch"):
+            isolated.run("claude", "plugin", "validate", str(target))
+        for command, install in (("claude", "install"), ("codex", "add")):
+            isolated.run(command, "plugin", "marketplace", "add", str(output))
+            isolated.run(command, "plugin", install, "orch@orch")
+        claude = json.loads(isolated.run("claude", "plugin", "list", "--json"))
+        codex = json.loads(isolated.run("codex", "plugin", "list", "--json"))["installed"]
+        reported = {"claude": [plugin["version"] for plugin in claude if plugin["id"] == "orch@orch"],
+                    "codex": [plugin["version"] for plugin in codex if plugin["pluginId"] == "orch@orch"]}
+        return [f"{harness} reports the versions {versions}" for harness, versions in reported.items()
+                if versions != ["1.2.3"]]
 
 
 def check_installer():

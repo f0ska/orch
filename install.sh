@@ -6,7 +6,7 @@
 # Claude Code reads the package in place from this repository, so keep the repository where it is.
 # Installed from another folder before: run install.sh --uninstall first, Codex refuses a second source.
 # Codex gets a copy, and its agents go to $CODEX_HOME/agents, because a Codex plugin cannot register agents:
-# every orch-*.toml there belongs to this script. The settings in ~/.config/orch are never touched.
+# every orch-*.toml there belongs to the plugin. The settings in ~/.config/orch are never touched.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -37,9 +37,7 @@ uninstall_claude() {
 install_codex() {
     codex plugin marketplace add "$PWD"
     codex plugin add orch@orch
-    mkdir -p "$codex_agents"
-    rm -f "$codex_agents"/orch-*.toml
-    cp plugins/codex/orch/agents/orch-*.toml "$codex_agents/"
+    python3 plugins/codex/orch/scripts/sync-codex-agents.py
 }
 
 uninstall_codex() {

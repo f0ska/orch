@@ -4,6 +4,7 @@
 Usage:
   harness-config.py scratch-name <worktree-root>   prints the harness scratch directory name of that repository
   harness-config.py external-review <harness>      prints "agent=<name> <kind>=<mode> ..."; nothing when not configured
+  harness-config.py update-check                   validates the whole file, then prints whether the plugin checks for updates: true or false
   harness-config.py check                          validates the whole file
 Exit 2 with one line on stderr: the config is unreadable or holds an invalid value.
 Only check prints that line whole; the other commands feed the start hooks and cut it to DIAGNOSTIC_LIMIT bytes.
@@ -105,6 +106,21 @@ def external_review(config, harness):
     return " ".join([f"agent={agent}", *(f"{kind}={mode}" for kind, mode in enabled)]) if enabled else ""
 
 
+def update_check(config):
+    enabled = table(config, "updates", "[updates]", ("check",)).get("check", True)
+    if not isinstance(enabled, bool):
+        raise ConfigError(f"[updates] check must be true or false, got {enabled!r}")
+    return enabled
+
+
+def validate(config):
+    table({"config": config}, "config", "the config", ("scratch", "projects", "updates", *HARNESSES))
+    scratch_settings(config)
+    update_check(config)
+    for harness in HARNESSES:
+        external_review(config, harness)
+
+
 def main(argv):
     if len(argv) == 2 and argv[0] == "scratch-name":
         print(scratch_name(load(), argv[1]))
@@ -112,12 +128,12 @@ def main(argv):
         line = external_review(load(), argv[1])
         if line:
             print(line)
-    elif argv == ["check"]:
+    elif argv == ["update-check"]:
         config = load()
-        table({"config": config}, "config", "the config", ("scratch", "projects", *HARNESSES))
-        scratch_settings(config)
-        for harness in HARNESSES:
-            external_review(config, harness)
+        validate(config)
+        print("true" if update_check(config) else "false")
+    elif argv == ["check"]:
+        validate(load())
         print(f"{config_path()}: {'valid' if config_path().exists() else 'absent, defaults apply'}")
     else:
         print(__doc__, file=sys.stderr)
