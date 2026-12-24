@@ -16,6 +16,7 @@ This repository is the only source of the harness that runs in Claude Code and C
 - Both packages share every text, except where a harness mechanism or a provider's own behavior requires a difference.
 - Text required for one harness only -> put it between `<!-- harness: claude -->` or `<!-- harness: codex -->` and `<!-- /harness -->`.
 - New difference between the packages -> `tools/checks/packages.py` permits exactly that difference; extend its code when no existing entry fits.
+- Agent metadata lists neither allowed nor denied tools.
 - Plugin manifests hold no `version`.
 - No private project, company, page or host name in the repository.
 

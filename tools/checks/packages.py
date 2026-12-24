@@ -14,7 +14,7 @@ USER_AGENT_TEXTS = ("`~/.claude/agents/<name>.md`", "`~/.codex/agents/<name>.tom
 
 # Settings each harness keeps for its own agent format.
 AGENT_SETTINGS = {
-    "claude": {"model", "effort", "color", "tools"},
+    "claude": {"model", "effort", "color"},
     "codex": {"model", "model_reasoning_effort", "nickname_candidates"},
 }
 LONG_COMMANDS_AGENTS = ("verifier", "worker")

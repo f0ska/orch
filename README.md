@@ -112,7 +112,7 @@ agent instructions, auditing them. Project conventions override these methods, b
 ```text
 src/plugin.toml   plugin name, agents, and the skills of each package
 src/skills/       skills
-src/agents/       one shared body per agent; model and tools for each harness in agents.toml
+src/agents/       one shared body per agent; model and effort for each harness in agents.toml
 src/hooks/        the start hook
 src/scripts/      settings and scratch helpers used by the packaged texts
 tools/build.py    writes the packages and marketplace manifests; the result is ignored by Git on main

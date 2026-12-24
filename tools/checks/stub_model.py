@@ -4,6 +4,8 @@ import threading
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+AGENT_PROMPT = "Answer: done."
+
 
 @contextmanager
 def stub_model(agent):
@@ -40,11 +42,12 @@ def stub_model(agent):
 
 
 def claude_events(body, agent):
-    has_result = '"tool_result"' in json.dumps(body["messages"])
-    if any(tool.get("name") == "Agent" for tool in body.get("tools", [])) and not has_result:
+    # The prompt is in the messages of the agent and, once it has started the agent, of Root.
+    started = AGENT_PROMPT in json.dumps(body["messages"])
+    if any(tool.get("name") == "Agent" for tool in body.get("tools", [])) and not started:
         stop, block = "tool_use", {"type": "tool_use", "id": "toolu_1", "name": "Agent", "input": {}}
         delta = {"type": "input_json_delta", "partial_json": json.dumps(
-            {"description": "check", "prompt": "Answer: done.", "subagent_type": agent})}
+            {"description": "check", "prompt": AGENT_PROMPT, "subagent_type": agent})}
     else:
         stop, block = "end_turn", {"type": "text", "text": ""}
         delta = {"type": "text_delta", "text": "done"}
@@ -67,7 +70,7 @@ def codex_events(body, agent):
         item = {"type": "message", "role": "assistant", "id": "msg_1", "content": [{"type": "output_text", "text": "done"}]}
     elif calls == 0:
         item = codex_call("spawn_agent", {
-            "task_name": "check", "message": "Answer: done.", "agent_type": agent, "fork_turns": "none"})
+            "task_name": "check", "message": AGENT_PROMPT, "agent_type": agent, "fork_turns": "none"})
     else:  # codex exec can exit before the first request of an agent nobody waits for
         item = codex_call("wait_agent", {"timeout_ms": 30000})
     usage = {"input_tokens": 1, "input_tokens_details": None, "output_tokens": 1, "output_tokens_details": None,
