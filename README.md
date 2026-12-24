@@ -119,10 +119,6 @@ tools/build.py    writes the packages and marketplace manifests; the result is i
 tools/check.py    builds, then checks the packages and installs both in isolated profiles
 ```
 
-- Write skill and agent names short and in backticks, such as `` `testing` ``; the build adds the prefix.
-- Text for one harness goes between `<!-- harness: codex -->` and `<!-- /harness -->`.
-- Run `python3 tools/check.py` after every change. It needs both `claude` and `codex`, and uses neither credentials
-  nor your live configuration, but its build takes effect in new Claude Code sessions when the plugin is installed
-  from this folder.
+The rules for changing the sources, checking and installing them are in `AGENTS.md`; agents read it on their own.
 
 A push to `main` runs the checks on GitHub and publishes the packages to the branch `release`.

@@ -81,7 +81,7 @@ for harness in claude codex; do
 done
 
 echo
-echo "Done. Sessions already open keep what they started with; start new ones."
+echo "Done. Restart the sessions already open: they may mix the old rules with the new ones."
 if [ "$action" = install ] && has codex; then
     echo "Codex runs the plugin's hooks only after you trust them, and again after an update that changes any plugin file."
     echo "Until then sessions start without the harness rules, and codex exec does so without a warning."
