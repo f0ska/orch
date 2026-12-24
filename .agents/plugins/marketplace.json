@@ -1,0 +1,17 @@
+{
+  "name": "orch",
+  "plugins": [
+    {
+      "name": "orch",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/orch"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
