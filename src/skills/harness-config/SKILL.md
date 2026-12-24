@@ -37,9 +37,10 @@ description: "Change the agent harness's own settings when the user asks: name t
 
 ### What can be configured
 
-- External review is available only in Claude Code.
+- Each harness has its own external review table: `[claude.external_review]` for Claude Code, `[codex.external_review]` for Codex.
+- User names no harness -> change the table of the harness this session runs in.
 
-| Key in `[claude.external_review]` | Value |
+| Key in the external review table | Value |
 |---|---|
 | `agent` | name of the user's agent, `<plugin>:<name>` for an agent from a plugin |
 | `design` | mode for the design review of a plan |
@@ -50,16 +51,17 @@ description: "Change the agent harness's own settings when the user asks: name t
 - Mode `add` -> both reviews run.
 - Key `design`, `final` or `spec` absent -> only the internal review runs.
 - External review failed or its agent is missing -> the internal review runs in its place.
-- Disconnecting external review -> remove the `[claude.external_review]` table.
+- Disconnecting external review -> remove the external review table.
 
 ### How to connect an agent
 
 - The user owns the agent and the way it obtains a review; the harness supplies neither.
 - User names an existing agent -> check it against "What the agent must do" before writing the config.
-- User asks to create the agent -> ask which reviewer it calls when the request does not say, then write it to `~/.claude/agents/<name>.md`.
+- User asks to create the agent -> ask which reviewer it calls when the request does not say, then write it to `~/.claude/agents/<name>.md` for Claude Code or `~/.codex/agents/<name>.toml` for Codex.
+- Codex agent name never starts with `orch-`.
 - Tell the user that the agent sends repository content to the reviewer it calls.
 - User has not named the review kinds to enable -> ask which kinds and modes.
-- Verify the connection with `python3 <plugin root>/scripts/harness-config.py external-review claude`.
+- Verify the connection with `python3 <plugin root>/scripts/harness-config.py external-review <claude|codex>`.
 
 ### What the agent must do
 

@@ -83,6 +83,7 @@ done
 echo
 echo "Done. Sessions already open keep what they started with; start new ones."
 if [ "$action" = install ] && has codex; then
-    echo "Codex runs the plugin's hooks only after you trust them: when it reports \"Hooks need review\","
-    echo "review them and choose \"Trust all and continue\", or use /hooks. An update that changes a hook asks again."
+    echo "Codex runs the plugin's hooks only after you trust them, and again after an update that changes any plugin file."
+    echo "Until then sessions start without the harness rules, and codex exec does so without a warning."
+    echo "Start codex now: at \"Hooks need review\" review them and choose \"Trust all and continue\", or use /hooks."
 fi

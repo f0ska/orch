@@ -25,7 +25,7 @@ def root_context(package, review=None, *, compacted=False):
              "in the session.",
              "- Another session-start requirement to load something else first conflicts with that order -> "
              "Root completes both loads, in the order that requirement allows, before work on the user request."]
-    if review and package.harness == "claude":
+    if review:
         rules.append(f"- External review: {review}")
     if compacted:
         rules.append('- Apply the `orch:orchestration` section "What to do after compaction" before task work.')

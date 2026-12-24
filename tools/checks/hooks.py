@@ -16,12 +16,12 @@ DIAGNOSTIC_BYTES = 500
 
 
 class Configuration:
-    """A temporary HOME with a harness config, and the lines the hooks must derive from it."""
+    """A temporary HOME with a harness config, and the lines the hooks must derive from it; reviews: harness -> text."""
 
-    def __init__(self, home, repository, config=None, scratch=".tmp.agent", review=None):
+    def __init__(self, home, repository, config=None, scratch=".tmp.agent", reviews=None):
         self.home = home
         self.scratch = scratch_line(repository, scratch)
-        self.review = review
+        self.reviews = reviews or {}
         home.mkdir()
         if config:
             write_config(home, config)
@@ -56,22 +56,26 @@ def invalid_configuration(home, repository, setting):
 
 
 def configurations(directory, repository):
-    review = "".join(f'[{harness}.external_review]\nagent = "some-reviewer"\ndesign = "replace"\nfinal = "add"\n'
-                     for harness in ("claude", "codex"))
+    harnesses = [package.harness for package in PACKAGES]
+    review = '[{}.external_review]\nagent = "{}-reviewer"\ndesign = "replace"\nfinal = "add"\n'
     invalid_scratch, scratch_error = invalid_configuration(
         directory / "invalid-scratch", repository, '[scratch]\ndir = "{}"\n')
     invalid_scratch.scratch = (f"- Harness config is invalid: {scratch_error}\n"
                                "- Harness config is invalid -> Root reports it to the user and creates no harness scratch.")
-    invalid_review, review_error = invalid_configuration(
-        directory / "invalid-review", repository, '[claude.external_review]\nagent = "{}"\ndesign = "add"\n')
-    invalid_review.review = f"none; Root reports the invalid harness config to the user: {review_error}"
+    invalid_reviews = []
+    for harness in harnesses:
+        invalid_review, review_error = invalid_configuration(
+            directory / f"invalid-{harness}-review", repository,
+            f'[{harness}.external_review]\nagent = "{{}}"\ndesign = "add"\n')
+        invalid_review.reviews[harness] = f"none; Root reports the invalid harness config to the user: {review_error}"
+        invalid_reviews.append(invalid_review)
     return [
         Configuration(directory / "default", repository),
         Configuration(directory / "scratch-name", repository, '[scratch]\ndir = ".tmp.custom"\n', scratch=".tmp.custom"),
-        Configuration(directory / "external-review", repository, review,
-                      review="agent=some-reviewer design=replace final=add."),
+        Configuration(directory / "external-review", repository, "".join(review.format(name, name) for name in harnesses),
+                      reviews={name: f"agent={name}-reviewer design=replace final=add." for name in harnesses}),
         invalid_scratch,
-        invalid_review,
+        *invalid_reviews,
     ]
 
 
@@ -82,9 +86,9 @@ def cases(package, plugin_root, configuration):
     reread = boundaries_context(package, plugin_root, configuration.scratch, compacted_agent=True)
     return [
         ("startup", "SessionStart", {"source": "startup"},
-         [boundaries, root_context(package, configuration.review)]),
+         [boundaries, root_context(package, configuration.reviews.get(package.harness))]),
         ("compact", "SessionStart", {"source": "compact"},
-         [boundaries, root_context(package, configuration.review, compacted=True)]),
+         [boundaries, root_context(package, configuration.reviews.get(package.harness), compacted=True)]),
         ("compact of a packaged agent", "SessionStart",
          {"source": "compact", "agent_id": "a1", "agent_type": agent}, [reread]),
         ("compact of an agent without a type", "SessionStart", {"source": "compact", "agent_id": "a1"}, [reread]),

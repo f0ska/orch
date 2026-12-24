@@ -9,7 +9,8 @@ from .repository import AGENTS, CLAUDE, CODEX, PACKAGES, REPO, CheckFailure, run
 from .texts import name_errors, script_errors
 
 GENERATED = ("plugins", ".claude-plugin", ".agents")
-USER_AGENT_FILE = "`~/.claude/agents/<name>.md`"
+# The harness-config skill names where the user's own agents live, and the prefix they must not take.
+USER_AGENT_TEXTS = ("`~/.claude/agents/<name>.md`", "`~/.codex/agents/<name>.toml`", "`orch-`")
 
 # Settings each harness keeps for its own agent format.
 AGENT_SETTINGS = {
@@ -51,7 +52,8 @@ def check_texts():
         for path, text in package.files().items():
             where = f"{package.harness}/{path}"
             if path == "skills/harness-config/SKILL.md":
-                text = text.replace(USER_AGENT_FILE, "")
+                for user_agent_text in USER_AGENT_TEXTS:
+                    text = text.replace(user_agent_text, "")
             found = name_errors(text, package)
             if path.startswith(("skills/", "agents/")):
                 found += script_errors(text, package)

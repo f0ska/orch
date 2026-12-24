@@ -40,12 +40,10 @@ root_context() {
     cat "$plugin_root/skills/orchestration/glossary.md" || return 1
     printf '\n%s\n' '- Root (the main session agent) loads the `orchestration` skill in full before any other action in the session.'
     printf '%s\n' '- Another session-start requirement to load something else first conflicts with that order -> Root completes both loads, in the order that requirement allows, before work on the user request.'
-    if [ "$harness" = claude ]; then
-        if review=$(python3 "$plugin_root/scripts/harness-config.py" external-review claude 2>&1); then
-            [ -z "$review" ] || printf -- '- External review: %s.\n' "$review"
-        else
-            printf -- '- External review: none; Root reports the invalid harness config to the user: %s\n' "$review"
-        fi
+    if review=$(python3 "$plugin_root/scripts/harness-config.py" external-review "$harness" 2>&1); then
+        [ -z "$review" ] || printf -- '- External review: %s.\n' "$review"
+    else
+        printf -- '- External review: none; Root reports the invalid harness config to the user: %s\n' "$review"
     fi
     if [ "$start_source" = compact ]; then
         printf '%s\n' '- Apply the `orchestration` section "What to do after compaction" before task work.'
