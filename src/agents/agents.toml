@@ -1,0 +1,73 @@
+# Per-harness agent metadata; the shared body of each agent is <name>.md in this directory.
+
+[advisor]
+description = "Solution designer and design/diagnosis consultant. May edit only the designated canonical plan. May delegate bounded read-only discovery to `explorer`."
+
+[advisor.claude]
+model = "opus"
+effort = "high"
+color = "pink"
+tools = "Read, Grep, Glob, Bash, Edit, Write, Skill, Agent, ToolSearch, mcp__phpstorm__search_symbol, mcp__phpstorm__get_symbol_info, mcp__phpstorm__analyze_calls, mcp__phpstorm__search_structural, mcp__phpstorm__get_structural_patterns, mcp__phpstorm__get_php_project_config"
+
+[advisor.codex]
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+nickname_candidates = ["Advisor"]
+
+[explorer]
+description = "Read-only repository and public-source discovery/evidence retrieval. Use for bounded codebase search, symbol/usage discovery, locating relevant files, tracing a concrete repository question, collecting bounded mechanical Git/filesystem facts, or broader/iterative current external research. Returns compact factual evidence with explicit scope/source locators. Never makes semantic/design judgments, reviews correctness, or edits."
+
+[explorer.claude]
+model = "haiku"
+effort = "low"
+color = "cyan"
+tools = "Read, Grep, Glob, Bash, Skill, WebSearch, WebFetch"
+
+[explorer.codex]
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+nickname_candidates = ["Explorer"]
+
+[reviewer]
+description = "Internal reviewer of a task's committed and staged changes against the task source its review brief names, of a spec-clarification draft, and of a proposed plan's design; returns findings and what it could not verify. Read-only. May delegate bounded read-only discovery to `explorer`."
+
+[reviewer.claude]
+model = "opus"
+effort = "high"
+color = "orange"
+tools = "Read, Grep, Glob, Bash, Skill, Agent, ToolSearch, mcp__phpstorm__search_symbol, mcp__phpstorm__get_symbol_info, mcp__phpstorm__analyze_calls, mcp__phpstorm__search_structural, mcp__phpstorm__get_structural_patterns, mcp__phpstorm__get_php_project_config"
+
+[reviewer.codex]
+model = "gpt-6.2-sol"
+model_reasoning_effort = "xhigh"
+nickname_candidates = ["Reviewer"]
+
+[verifier]
+description = "Runs the checks an invocation names (tests, static analysis, browser and visual checks) and returns each result compactly, keeping their output out of the caller's context; never diagnoses or fixes a failure."
+
+[verifier.claude]
+model = "sonnet"
+effort = "medium"
+color = "yellow"
+tools = "Read, Grep, Glob, Bash, Skill, ToolSearch, mcp__phpstorm__get_file_problems, mcp__phpstorm__lint_files, mcp__phpstorm__get_php_project_config, mcp__playwright__browser_navigate, mcp__playwright__browser_navigate_back, mcp__playwright__browser_snapshot, mcp__playwright__browser_take_screenshot, mcp__playwright__browser_click, mcp__playwright__browser_type, mcp__playwright__browser_fill_form, mcp__playwright__browser_select_option, mcp__playwright__browser_press_key, mcp__playwright__browser_hover, mcp__playwright__browser_drag, mcp__playwright__browser_drop, mcp__playwright__browser_file_upload, mcp__playwright__browser_handle_dialog, mcp__playwright__browser_tabs, mcp__playwright__browser_close, mcp__playwright__browser_resize, mcp__playwright__browser_evaluate, mcp__playwright__browser_console_messages, mcp__playwright__browser_network_requests, mcp__playwright__browser_network_request, mcp__playwright__browser_wait_for"
+skills = ["long-commands"]
+
+[verifier.codex]
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+nickname_candidates = ["Verifier"]
+
+[worker]
+description = "Bounded implementation and remediation inside explicit authority. Makes slice-local semantic implementation decisions within settled design, runs focused checks, and stages assignment changes."
+
+[worker.claude]
+model = "opus"
+effort = "medium"
+color = "green"
+tools = "Read, Grep, Glob, Bash, Edit, Write, Skill, ToolSearch, mcp__phpstorm__search_symbol, mcp__phpstorm__get_symbol_info, mcp__phpstorm__analyze_calls, mcp__phpstorm__search_structural, mcp__phpstorm__get_structural_patterns, mcp__phpstorm__get_file_problems, mcp__phpstorm__lint_files, mcp__phpstorm__get_inspections, mcp__phpstorm__get_php_project_config, mcp__phpstorm__apply_quick_fix, mcp__phpstorm__reformat_file, mcp__playwright__browser_navigate, mcp__playwright__browser_navigate_back, mcp__playwright__browser_snapshot, mcp__playwright__browser_take_screenshot, mcp__playwright__browser_click, mcp__playwright__browser_type, mcp__playwright__browser_fill_form, mcp__playwright__browser_select_option, mcp__playwright__browser_press_key, mcp__playwright__browser_hover, mcp__playwright__browser_drag, mcp__playwright__browser_drop, mcp__playwright__browser_file_upload, mcp__playwright__browser_handle_dialog, mcp__playwright__browser_tabs, mcp__playwright__browser_close, mcp__playwright__browser_resize, mcp__playwright__browser_evaluate, mcp__playwright__browser_console_messages, mcp__playwright__browser_network_requests, mcp__playwright__browser_network_request, mcp__playwright__browser_wait_for"
+skills = ["long-commands"]
+
+[worker.codex]
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
+nickname_candidates = ["Worker"]

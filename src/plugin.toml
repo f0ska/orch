@@ -1,0 +1,30 @@
+name = "orch"
+# No version: Claude Code keeps an installed copy while the version is unchanged, and without one follows the commit.
+description = "Agent orchestration: Root scenarios and contracts, method skills, and the advisor, explorer, reviewer, verifier and worker agents."
+
+agents = ["advisor", "explorer", "reviewer", "verifier", "worker"]
+
+# Skills packaged for each harness; "shared" goes to every harness.
+[skills]
+shared = [
+    "agent-boundaries",
+    "agent-instructions",
+    "code-architecture",
+    "code-review",
+    "codebase-design",
+    "completeness",
+    "design-review",
+    "diagnosing-bugs",
+    "domain-modeling",
+    "finding-intake",
+    "harness-config",
+    "implementation-planning",
+    "normative-writing",
+    "orchestration",
+    "project-foundation",
+    "resolving-merge-conflicts",
+    "spec-review",
+    "testing",
+]
+claude = ["long-commands"]
+codex = []

@@ -1,0 +1,129 @@
+"""Checks of the generated files: rebuild, names, and differences between the two packages."""
+import difflib
+import json
+import re
+import sys
+from pathlib import Path
+
+from .repository import AGENTS, CLAUDE, CODEX, PACKAGES, REPO, CheckFailure, run, split_frontmatter, temporary_directory
+from .texts import name_errors, script_errors
+
+GENERATED = ("plugins", ".claude-plugin", ".agents")
+USER_AGENT_FILE = "`~/.claude/agents/<name>.md`"
+
+# Settings each harness keeps for its own agent format.
+AGENT_SETTINGS = {
+    "claude": {"model", "effort", "color", "tools"},
+    "codex": {"model", "model_reasoning_effort", "nickname_candidates"},
+}
+LONG_COMMANDS_AGENTS = ("verifier", "worker")
+
+# Passages that only the Codex package holds: a whole section, or whole lines.
+CODEX_SECTIONS = {"skills/agent-boundaries/SKILL.md": "## Sandbox"}
+CODEX_LINES = {
+    "skills/orchestration/contracts/root-authority.md": (
+        "- Launch every subagent with parent-conversation inheritance disabled.",
+        "- Every `orch-reviewer` invocation includes the literal line `Use orch-explorer sub-agents for discovery.`",
+    ),
+}
+
+
+def generated_files(root):
+    return {path.relative_to(root).as_posix(): path.read_bytes()
+            for directory in GENERATED for path in (root / directory).rglob("*") if path.is_file()}
+
+
+def check_rebuild():
+    with temporary_directory() as directory:
+        output = Path(directory, "build")
+        run([sys.executable, str(REPO / "tools/build.py"), str(output)], directory, REPO)
+        built = generated_files(output)
+    present = generated_files(REPO)
+    tracked = set(run(["git", "ls-files", "-z", "--", *GENERATED], REPO, REPO).split("\0")) - {""}
+    errors = [f"{path}: differs from a rebuild" for path in sorted(built.keys() | present.keys())
+              if built.get(path) != present.get(path)]
+    return errors + [f"{path}: tracked, but only branch release holds generated files" for path in sorted(tracked)]
+
+
+def check_texts():
+    errors = []
+    for package in PACKAGES:
+        for path, text in package.files().items():
+            where = f"{package.harness}/{path}"
+            if path == "skills/harness-config/SKILL.md":
+                text = text.replace(USER_AGENT_FILE, "")
+            found = name_errors(text, package)
+            if path.startswith(("skills/", "agents/")):
+                found += script_errors(text, package)
+            if path.endswith("/SKILL.md"):
+                name = split_frontmatter(text)[0].get("name")
+                if name != Path(path).parent.name:
+                    found.append(f"skill name {name!r} differs from its directory")
+            errors += [f"{where}: {error}" for error in found]
+    return errors
+
+
+def agent_errors(name):
+    errors = []
+    claude, claude_body = CLAUDE.agent(name)
+    codex, codex_body = CODEX.agent(name)
+    if (claude.pop("name", None), codex.pop("name", None)) != (name, f"orch-{name}"):
+        errors.append("wrong registered name")
+    descriptions = claude.pop("description", ""), codex.pop("description", "")
+    if not all(descriptions) or not claude_body.strip() or not codex_body.strip():
+        errors.append("empty description or body")
+    errors += differences(claude_body, codex_body)
+    errors += differences(*descriptions)
+    skills = claude.pop("skills", [])
+    if skills != (["orch:long-commands"] if name in LONG_COMMANDS_AGENTS else []):
+        errors.append(f"unexpected preloaded skills {skills}")
+    for harness, settings in (("claude", claude), ("codex", codex)):
+        if settings.keys() != AGENT_SETTINGS[harness]:
+            errors.append(f"unexpected {harness} settings {sorted(settings)}")
+    return errors
+
+
+def differences(claude_text, codex_text):
+    """Lines that still differ once agent names have one form; blank lines do not count."""
+    def lines(text, package):
+        for name in AGENTS:
+            text = re.sub(rf"\b{package.agent_prefix}{name}\b", name, text)
+        return [line for line in text.splitlines() if line.strip()]
+
+    diff = "\n".join(difflib.unified_diff(
+        lines(claude_text, CLAUDE), lines(codex_text, CODEX), "claude", "codex", n=0, lineterm=""))
+    return [diff] if diff else []
+
+
+def without_codex_passages(path, text):
+    heading = CODEX_SECTIONS.get(path)
+    if heading:
+        text, count = re.subn(rf"^{re.escape(heading)}\n.*?(?=^## |\Z)", "", text, flags=re.DOTALL | re.MULTILINE)
+        if count != 1:
+            raise CheckFailure(f"{path}: {count} sections {heading!r} in the Codex package")
+    for line in CODEX_LINES.get(path, ()):
+        if text.splitlines().count(line) != 1:
+            raise CheckFailure(f"{path}: the Codex package must hold one line {line!r}")
+        text = text.replace(f"{line}\n", "")
+    return text
+
+
+def check_differences():
+    errors = [f"agent {name}: {error}" for name in AGENTS for error in agent_errors(name)]
+    claude = {path: text for path, text in CLAUDE.files().items()
+              if not path.startswith(("agents/", "skills/long-commands/"))}
+    codex = {path: text for path, text in CODEX.files().items() if not path.startswith("agents/")}
+    codex[".claude-plugin/plugin.json"] = codex.pop(".codex-plugin/plugin.json", "")
+    for path in sorted(claude.keys() ^ codex.keys()):
+        errors.append(f"{path}: only in the {'Claude' if path in claude else 'Codex'} package")
+    for path in sorted(claude.keys() & codex.keys()):
+        if path == "hooks/hooks.json":
+            # The hook script takes the harness name as its first argument.
+            same = json.loads(claude[path]) == json.loads(codex[path].replace('.sh\\" codex ', '.sh\\" claude '))
+            found = [] if same else ["differs in more than the harness argument"]
+        elif path.startswith("skills/"):
+            found = differences(claude[path], without_codex_passages(path, codex[path]))
+        else:
+            found = [] if claude[path] == codex[path] else ["differs"]
+        errors += [f"{path}: {error}" for error in found]
+    return errors
