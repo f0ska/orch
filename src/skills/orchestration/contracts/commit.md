@@ -4,11 +4,11 @@
 
 - The evidence the scenario requires.
 - The validated `head` and `tree` the scenario names.
-- The user's own messages.
+- The user's messages and global instructions.
 
 ## What an authorization permits
 
-- Root commits only after explicit commit authorization in the user's own message.
+- Root commits only under commit authorization in a user message or the user's global instructions.
 - Commit authorization covers one ordinary local commit attempt per validated target within the scope the user authorized.
 - A failed attempt consumes authorization for that target even after revalidation.
 - Commit each target's entire validated index without pathspec or `-a`, with the settled message and repository-native hook, filter, and signing effects.

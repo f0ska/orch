@@ -26,7 +26,7 @@
 
 ### What may be mutated
 
-- Do not mutate refs, branches, commits, worktrees, or repository configuration unless the invocation carries separate explicit authority for that exact operation.
+- Do not mutate refs, branches, worktrees, or repository configuration unless the invocation carries separate explicit authority for that exact operation.
 - Harness files are read-only data unless inside the assigned slices' modules.
 
 ### How to bound discovery and use IDE tools

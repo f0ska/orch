@@ -1,6 +1,6 @@
 ---
 name: agent-boundaries
-description: "Boundaries every harness agent and Root follow: roles, actions that need authorization, permission denials, secrets and disclosure, external research, agent runtime configuration, convention precedence, context compaction, memory, skill loading, harness scratch, Git mutation, and host telemetry. Delivered to Root and every delegated agent by the start hooks."
+description: "Boundaries every harness agent and Root follow: roles, actions that need authorization, permission denials, secrets and disclosure, external research, agent runtime configuration, convention precedence, context compaction, skill loading, harness scratch, Git mutation, and host telemetry. Delivered to Root and every delegated agent by the start hooks."
 ---
 
 # Agent boundaries
@@ -27,10 +27,7 @@ description: "Boundaries every harness agent and Root follow: roles, actions tha
 
 ## Actions that need authorization
 
-- Privilege elevation (`sudo` or an equivalent) qualifies only when the elevation command executes inside an `ssh` target.
-- SSH or another remote session to a host other than a local development container qualifies only on the user's request in the current task.
 - Destructive filesystem, database, infrastructure, or deployment action, or state-changing non-Git remote action, that the agent selects qualifies only under an explicit orchestration rule or explicit user authorization.
-- Recursive deletion -> name each target by its complete literal path, without variables, command substitution, or globs.
 - Action the user or the permission system denies -> stop it, run no rephrased or rerouted equivalent, and report the exact denied command with secrets redacted.
 
 ## Secrets and disclosure
@@ -64,11 +61,6 @@ description: "Boundaries every harness agent and Root follow: roles, actions tha
 - Compaction summary keeps of every retrievable convention source (harness/repository instructions, skills, project/task conventions, saved external snapshots) only its exact locator, applicability/consumers, and brief purpose, never its requirements or their paraphrase.
 - After compaction, treat each convention as unread until its complete applicable text is reread from the authoritative source before an operation it governs.
 
-## Memory
-
-- Memory entry never restates, paraphrases, or adds a rule for a behavior that harness instructions (global instruction file, skills, agent definitions, hooks) govern.
-- Rule a memory entry would hold for a behavior that harness instructions govern -> propose it to the user as a harness change instead.
-
 ## Skill loading
 
 - An agent loads every non-orchestration skill whose description clearly matches its assignment before the step that skill governs, unless its agent contract restricts its skill set.
@@ -98,12 +90,13 @@ description: "Boundaries every harness agent and Root follow: roles, actions tha
 
 - Local Git-state mutation qualifies only under an explicit orchestration rule or explicit user authorization for the exact transition and target.
 - Local Git-state mutation that is known discard of uncommitted work, unmerged-branch deletion, history rewrite, or protected/shared-branch mutation qualifies only when that orchestration rule or user authorization expressly covers it.
-- Commit qualifies only on explicit user consent.
 - Repository-defined effects of an authorized Git operation (attributes, filters, hooks, signing, helpers) are part of it, and authorize no added remote or destructive command and no wider operation.
 
-### Whether remote Git mutation is allowed
+### Who may commit or change a remote
 
-- Remote Git mutation is prohibited: no push/force-push, remote branch/tag creation/deletion, or equivalent remote write.
+- Remote Git mutation = push, remote branch or tag creation or deletion, or an equivalent remote write.
+- Commit or remote Git mutation qualifies only for Root, within what a user message or the user's global instructions authorize.
+- Delegated agent -> no commit and no remote Git mutation.
 <!-- harness: codex -->
 
 ## Sandbox

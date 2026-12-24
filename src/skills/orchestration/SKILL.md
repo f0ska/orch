@@ -58,7 +58,7 @@ description: Root session rules, task scenarios, and the contracts they apply; R
 
 ## What a `Git operation` request authorizes
 
-- User's request for a `Git operation` -> authorizes its run, its conclusion, and the commits it creates (`agent-boundaries` "When local Git-state mutation qualifies").
+- User's request for a `Git operation` -> authorizes its run, its conclusion, and the commits it creates (`agent-boundaries` "Git mutation").
 
 ## What an unanswered user question authorizes
 
