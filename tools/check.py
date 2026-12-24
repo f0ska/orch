@@ -24,6 +24,7 @@ CHECKS = {
     "claude validation": installed.check_claude_validation,
     "claude installation and real start": installed.check_claude,
     "codex installation and real start": installed.check_codex,
+    "install.sh: installation, update and removal": installed.check_installer,
 }
 
 

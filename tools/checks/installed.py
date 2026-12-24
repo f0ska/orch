@@ -64,6 +64,59 @@ def check_codex():
         return errors + start_errors(CODEX, requests, isolated.repository)
 
 
+def check_installer():
+    """install.sh in a copy of the sources: install, update after a source change, and removal."""
+    with isolation() as isolated:
+        copy = isolated.home / "orch"
+        for name in ("src", "tools"):
+            shutil.copytree(REPO / name, copy / name, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy2(REPO / "install.sh", copy)
+        agents = isolated.codex / "agents"
+        agents.mkdir()
+        (agents / "own.toml").write_text("", encoding="utf-8")
+        expected = {"own.toml", *(path.name for path in (CODEX.root / "agents").iterdir())}
+
+        errors = []
+
+        def install(*options):
+            output = isolated.run(str(copy / "install.sh"), *options)
+            if ("Trust all and continue" in output) == bool(options):
+                errors.append(f"install.sh {options}: wrong presence of the hook trust instruction")
+            claude = json.loads(isolated.run("claude", "plugin", "list", "--json"))
+            codex = json.loads(isolated.run("codex", "plugin", "list", "--json"))
+            return (any(plugin["id"] == "orch@orch" and plugin["enabled"] for plugin in claude),
+                    any(plugin["pluginId"] == "orch@orch" and plugin["enabled"] for plugin in codex["installed"]),
+                    {path.name for path in agents.iterdir()})
+
+        if (state := install()) != (True, True, expected):
+            errors.append(f"after the installation: {state}")
+
+        added = "Line added by the installer check."
+        for path in (copy / "src/skills/testing/SKILL.md", copy / "src/agents/worker.md"):
+            path.write_text(path.read_text(encoding="utf-8") + f"\n{added}\n", encoding="utf-8")
+        (agents / "orch-former.toml").write_text("", encoding="utf-8")
+        if (state := install()) != (True, True, expected):
+            errors.append(f"after the update: {state}")
+        updated = [agents / "orch-worker.toml", *isolated.codex.glob("plugins/cache/orch/orch/*/skills/testing/SKILL.md"),
+                   copy / "plugins/claude/orch/skills/testing/SKILL.md"]
+        if len(updated) != 3 or not all(added in path.read_text(encoding="utf-8") for path in updated):
+            errors.append(f"the update did not reach each of {[str(path) for path in updated]}")
+
+        # An unrelated broken marketplace must not stop the removal; Codex cannot list anything while it is configured.
+        broken = f'\n[marketplaces.other]\nsource_type = "local"\nsource = "{isolated.home}/absent"\n'
+        config = isolated.codex / "config.toml"
+        config.write_text(config.read_text(encoding="utf-8") + broken, encoding="utf-8")
+        isolated.run(str(copy / "install.sh"), "--uninstall")
+        config.write_text(config.read_text(encoding="utf-8").replace(broken.strip(), ""), encoding="utf-8")
+        for attempt in ("the removal", "a second removal"):
+            if (state := install("--uninstall")) != (False, False, {"own.toml"}):
+                errors.append(f"after {attempt}: {state}")
+            for command in ("claude", "codex"):
+                if "orch" in isolated.run(command, "plugin", "marketplace", "list", "--json"):
+                    errors.append(f"after {attempt}: {command} still has the marketplace")
+        return errors
+
+
 def strings(value):
     if isinstance(value, str):
         yield value
