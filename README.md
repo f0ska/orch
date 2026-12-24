@@ -122,3 +122,7 @@ tools/check.py    builds, then checks the packages and installs both in isolated
 The rules for changing the sources, checking and installing them are in `AGENTS.md`; agents read it on their own.
 
 A push to `main` runs the checks on GitHub and publishes the packages to the branch `release`.
+
+## License
+
+MIT, see `LICENSE`. Some skills derive from other work, see `NOTICE.md`.

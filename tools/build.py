@@ -20,6 +20,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 SRC = REPO / "src"
 HARNESSES = ("claude", "codex")
+LICENSE_FILES = ("LICENSE", "NOTICE.md")
 AGENT_SEPARATOR = {"claude": ":", "codex": "-"}
 
 SPAN_RE = re.compile(r"`([^`\n]+)`")
@@ -116,6 +117,8 @@ class Package:
     def files(self, agents):
         files = {Path(f".{self.harness}-plugin/plugin.json"): manifest(
             {key: self.plugin[key] for key in ("name", "description")})}
+        for name in LICENSE_FILES:
+            files[Path(name)] = (REPO / name).read_text(encoding="utf-8")
         for skill in self.skills:
             for path in source_files(SRC / "skills" / skill):
                 files[path.relative_to(SRC)] = self.source(path)

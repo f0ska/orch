@@ -70,7 +70,8 @@ def check_installer():
         copy = isolated.home / "orch"
         for name in ("src", "tools"):
             shutil.copytree(REPO / name, copy / name, ignore=shutil.ignore_patterns("__pycache__"))
-        shutil.copy2(REPO / "install.sh", copy)
+        for name in ("install.sh", "LICENSE", "NOTICE.md"):
+            shutil.copy2(REPO / name, copy)
         agents = isolated.codex / "agents"
         agents.mkdir()
         (agents / "own.toml").write_text("", encoding="utf-8")
