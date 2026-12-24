@@ -17,6 +17,7 @@ shared = [
     "diagnosing-bugs",
     "domain-modeling",
     "finding-intake",
+    "harness-audit",
     "harness-config",
     "implementation-planning",
     "normative-writing",

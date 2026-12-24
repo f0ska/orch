@@ -3,7 +3,7 @@ import re
 
 from .repository import AGENTS, PLUGIN
 
-NOT_PACKAGED = ("git-cleanup", "orca", "symgraph", "workday-report", "harness-audit", "synced", "external-research")
+NOT_PACKAGED = ("git-cleanup", "orca", "symgraph", "workday-report", "synced", "external-research")
 ALL_SKILLS = {name for group in PLUGIN["skills"].values() for name in group}
 
 SHORT_NAME_RE = re.compile(rf"(?<!contract )(?<!scenario )`({'|'.join(sorted(ALL_SKILLS | set(AGENTS)))})`")
