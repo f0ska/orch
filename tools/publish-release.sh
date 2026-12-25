@@ -13,8 +13,9 @@ fail() {
 
 # Prints the commit that a ref of origin points at.
 fetch_commit() {
-    git fetch --quiet --no-tags origin "$1"
-    git rev-parse --verify "FETCH_HEAD^{commit}"
+    # Joined by &&, because set -e does not reach into $(...).
+    git fetch --quiet --no-tags origin "$1" &&
+        git rev-parse --verify "FETCH_HEAD^{commit}"
 }
 
 number='(0|[1-9][0-9]*)'
