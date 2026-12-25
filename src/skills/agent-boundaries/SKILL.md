@@ -1,6 +1,6 @@
 ---
 name: agent-boundaries
-description: "Boundaries every harness agent and Root follow: roles, actions that need authorization, permission denials, secrets and disclosure, external research, agent runtime configuration, convention precedence, context compaction, skill loading, harness scratch, Git mutation, and host telemetry. Delivered to Root and every delegated agent by the start hooks."
+description: "Boundaries of Root and every delegated agent: authorization, secrets, external research, conventions, compaction, harness scratch and Git mutation. The start hooks deliver the full text."
 ---
 
 # Agent boundaries
@@ -71,12 +71,9 @@ description: "Boundaries every harness agent and Root follow: roles, actions tha
 
 - Harness scratch = `<git rev-parse --show-toplevel>/<scratch name>/`.
 - Scratch name of a repository = the output of `python3 <plugin root>/scripts/harness-config.py scratch-name <git rev-parse --show-toplevel>`: `.tmp.agent` unless the harness config sets another.
-- Project convention names another directory for temporary agent files -> Root reports the mismatch with the scratch name to the user before creating harness scratch.
 - Delegated agents use existing scratch only.
 - Harness scratch missing, symlinked, tracked, or not Git-ignored -> delegated agent stops before writing to it or excluding it from a path inventory, and reports.
 - Task scratch = `<harness scratch>/<task>/`, one directory per task.
-- Root names a new task's scratch by its ticket key, or by a short label when the task has no ticket.
-- Name whose directory already holds another task's plan or ledger -> Root appends the next free `-<n>` suffix.
 
 ### What goes into harness scratch
 
@@ -105,8 +102,3 @@ description: "Boundaries every harness agent and Root follow: roles, actions tha
 - Permitted command that writes the repository's `.git` directory -> run it with `sandbox_permissions: "require_escalated"`.
 - Never produce a permitted `.git` write's result outside the repository's `.git` directory to avoid escalation.
 <!-- /harness -->
-
-## Host telemetry
-
-- Host-provided model/context/tool/cache metrics are observational only.
-- Never launch work solely to produce telemetry, infer unavailable metrics, or attribute anomalies without independent evidence.

@@ -33,9 +33,15 @@
   - fetch/prune limited to local remote-tracking metadata
   - fast-forward-only merge (`git merge --ff-only`) of the repository's base branch (`master` or `main`, local or its remote-tracking ref) into the current task branch
 
+## How Root sets up harness scratch
+
+- Project convention names another directory for temporary agent files -> Root reports the mismatch with the scratch name to the user before creating harness scratch.
+- Before first use of harness scratch (`agent-boundaries`), Root runs `bash <plugin root>/scripts/scratch.sh <root>`, which creates it self-ignored when missing and prints its path.
+- Root names a new task's scratch by its ticket key, or by a short label when the task has no ticket.
+- Name whose directory already holds another task's plan or ledger -> Root appends the next free `-<n>` suffix.
+
 ## What the environment requires
 
-- Before first use of harness scratch (`agent-boundaries`), Root runs `bash <plugin root>/scripts/scratch.sh <root>`, which creates it self-ignored when missing and prints its path.
 - Before Root runs or dispatches an authorized implementation or verification command, required environment prerequisites must be ready.
 
 ## Which repository and plan each delegation receives
