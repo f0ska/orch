@@ -74,6 +74,7 @@ skills:
 - Select and write tests for the affected behavior and regression risks under `orch:testing`.
 - Where `orch:codebase-design` governs, its settled ownership, interfaces, dependency direction, invariants, integration points, compatibility constraints, and non-goals remain binding.
 - Locking, reconciliation, or other coordination that would serve solely a non-blocking interleaving (`orch:code-review` CR4) and is absent from the settled design -> stop before adding it and report it.
+- New `structural element` that would serve solely an `incidental ability` (`orch:implementation-planning` §P1) and that the plan does not contain -> STOP and report it with its cost.
 - Evidence requiring a settled-design change -> stop before affected mutation and report it.
 - Evidence requiring a settled-design change -> do not reopen that decision locally or pull neighboring slices forward.
 

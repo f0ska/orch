@@ -17,6 +17,10 @@ description: Review the technical solution proposed in a plan against the task r
 
 - A proven deviation from the task source is a design defect.
 - A missing decision is a design defect when the affected parts cannot meet a requirement together without settling a shared obligation.
+- A changed architectural decision that `orch:implementation-planning` §P1 keeps is a design defect.
+- A `structural element` that is a `plan addition` (`orch:implementation-planning` §P1) is a design defect.
+- A typical developer task that the design makes harder without a requirement that needs it is a design defect.
+- A refactoring that makes no typical developer task simpler is a design defect.
 - For other concerns about the architecture or its implementation, trace a concrete failure from an existing or ordinarily reachable state through entry points, guards and transitions.
 - Retain a reachable failure in the product only if it bears on a requirement source or arises from concurrent paths the design introduces, executes or relies on.
 - A reachable failure is a design defect when meeting the requirement requires changing an architectural decision.

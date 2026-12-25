@@ -46,10 +46,20 @@ description: Canonical implementation plan, source references, slice authority, 
 - Leave Worker-owned choices to the Worker.
 - **Risks** holds evidence-backed hazards affecting execution or acceptance, one short entry per risk with its trigger, consequence and locator.
 
+### How a plan justifies an architecture change
+
+- `Systemic problem` = a problem that corrections inside the current architecture leave unresolved: a recorded class of defects, a recurring maintenance cost, or an unmet requirement.
+- Plan that changes existing architecture -> **Design** holds one row per changed architectural decision: `current decision -> systemic problem it causes, with locator -> locator of the new decision`.
+- Architectural decision without a `systemic problem`, whose change no requirement source names -> the plan keeps it and corrects its defects locally.
+- Plan that changes existing architecture or refactors -> **Design** holds one row per typical developer task on the affected code: `task -> what the developer reads and writes today -> what the developer reads and writes after`.
+
 ### What supports an obligation
 
 - `Requirement source` = the task and its referenced requirements, an acceptance criterion, a recorded user decision within its scope, a listed convention, or a harness rule.
-- `Plan addition` = an execution procedure outside the plan schema or a safeguard that neither a requirement source nor repository configuration requires.
+- `Structural element` = a class, an abstraction, stored state, or coordination that a design introduces; a condition or parameter in existing code is none.
+- `Incidental ability` = existing behavior, or support for a rare kind of input or configuration, that no documentation, demo, test or requirement source names specifically.
+- General requirement to keep existing functionality or to support a whole class of cases -> not a requirement source for a new `structural element` that serves solely an `incidental ability`.
+- `Plan addition` = an execution procedure outside the plan schema, a safeguard that neither a requirement source nor repository configuration requires, or a `structural element` that serves neither a requirement source nor a `systemic problem`.
 
 ## P2. Convention consumers
 

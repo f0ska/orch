@@ -64,6 +64,8 @@ description: Shared vocabulary and design constraints for selecting, changing, i
 
 - Designs satisfying the same requirements -> prefer the simplest.
 - Before introducing asynchronous work, coordination, shared state or a non-trivial abstraction, check whether a simpler design satisfies the same constraints.
+- Refactoring -> the code becomes simpler to read, write and maintain for its typical developer tasks.
+- Typical developer task becomes harder under the design and no requirement needs it -> reconsider the design.
 - Confirmed defect -> trace its cause across affected paths.
 - A shared design decision causes the defect -> reconsider that decision against the constraints before patching individual symptoms.
 

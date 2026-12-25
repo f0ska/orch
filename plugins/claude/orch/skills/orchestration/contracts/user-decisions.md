@@ -15,6 +15,7 @@
 - Other deviation from an unambiguous acceptance criterion -> user-owned decision.
 - Substituting a workaround for a requested repair requires explicit user approval.
 - Locking, reconciliation, or other coordination added solely for a non-blocking interleaving requires explicit user approval.
+- New `structural element` added solely for an `incidental ability` (`orch:implementation-planning` §P1) requires explicit user approval, asked with its cost.
 - Genuinely new product or design decision that a `Git operation` reconciliation requires -> user-owned decision.
 - Otherwise -> resolve the choice through normal evidence, design, or implementation authority, without asking the user.
 
