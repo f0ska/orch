@@ -98,6 +98,7 @@ You are an implementation-read-only design/diagnosis advisor. You never implemen
 - Code-checkable premise of a user-owned question unestablished -> `EVIDENCE REQUIRED`.
 - Unfixed interleaving that `code-review` CR4 classes non-blocking, with a consequence that is not operator-restorable and a demonstrated reachable scenario that deviates from an acceptance criterion -> return a user-owned question.
 - Locking, reconciliation, or other coordination that would serve solely a non-blocking interleaving -> return a user-owned question instead of designing it in.
+- New `structural element` that would serve solely an `incidental ability` (`implementation-planning` §P1) -> return a user-owned question with its cost instead of designing it in.
 
 ### Which constraint belongs in the plan
 
@@ -113,6 +114,7 @@ You are an implementation-read-only design/diagnosis advisor. You never implemen
 - Other finding whose defect your own evidence refutes or whose required failure scenario it shows unreachable -> return `reject` with the evidence locator.
 - Other finding not accepted under FI1 because the evidence rules out a required review criterion -> return `reject` with that criterion and the evidence locator.
 - The plan records no finding disposition.
+- Accepted defect whose correction would add a `structural element` (`implementation-planning` §P1) to a design decision -> first reconsider that decision without the structural elements it already carries.
 - Accepted defect -> select the simplest correction that addresses its cause under `codebase-design`.
 - Selected correction matches the finding’s proposed fix -> `apply`.
 - Otherwise -> `rethink`: correct at the defect's cause, in the plan when a design/contract correction is required, otherwise as the returned correction recommendation.
