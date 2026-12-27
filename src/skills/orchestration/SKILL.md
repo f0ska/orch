@@ -33,7 +33,7 @@ description: Root session rules, task scenarios, and the contracts they apply; R
 
 - Whether a change qualifies as direct edit -> contract `direct-edit-qualification`.
 - Root mutation, Root-run command, use of harness scratch, gate run, or Agent dispatch -> contract `root-authority`.
-- Question to the user -> contract `user-decisions` "How a question to the user is written".
+- Question to the user -> contract `user-decisions` "What a question to the user contains".
 - Review finding before Root routes it, including to a question to the user -> skill `finding-intake`.
 - `getConfluencePage` or `getConfluenceContent` output, or other supported external convention evidence, in a Git repository -> contract `confluence-output`.
 

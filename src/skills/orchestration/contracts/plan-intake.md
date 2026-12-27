@@ -27,8 +27,8 @@
 - Bind the worktree, sources, scope, conventions, risks and settled decisions under `implementation-planning` §P1.
 - Unless the user accepted the normal-product proposal, include the stated "requires none of" item and its locator in **Task**.
 - Root projects only source-fixed technical decisions, except a Root design.
-- Ticket clarified under a spec-clarification draft -> cite the spec-owner answers with their draft and comment locators.
-- Unresolved `design-input.md` points from spec clarification -> record in the ledger with draft and comment locators.
+- Ticket clarified under a spec-clarification draft -> cite the spec-owner answers with their draft and answer locators.
+- Unresolved `design-input.md` points from spec clarification -> record in the ledger with draft and publication locators.
 
 ## How completeness enters the plan
 

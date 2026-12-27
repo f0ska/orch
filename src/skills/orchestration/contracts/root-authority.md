@@ -31,7 +31,7 @@
   - ordinary local task-branch creation or safe deletion that does not discard unmerged branch state
   - task-worktree creation, safe removal, or pruning that does not discard uncommitted state
   - fetch/prune limited to local remote-tracking metadata
-  - fast-forward-only merge (`git merge --ff-only`) of the repository's base branch (`master` or `main`, local or its remote-tracking ref) into the current task branch
+  - fast-forward-only merge (`git merge --ff-only`) of the repository's base branch (local or its remote-tracking ref) into the current task branch
 
 ## How Root sets up harness scratch
 

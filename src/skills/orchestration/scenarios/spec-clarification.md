@@ -17,7 +17,8 @@
 - Requirements changed in substance -> update the snapshot for review.
 - Publishing -> the live requirements agree in substance with the snapshot used in the completed review covering the current draft.
 - Publishing -> all accepted blocking findings have been corrected.
-- Publishing -> the output is an issue-tracker comment.
+- Publishing with a destination the user named -> publish there.
+- Publishing without a destination the user named -> publish as an issue-tracker comment.
 
 ## When the scenario ends
 

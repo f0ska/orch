@@ -31,17 +31,14 @@
 - A user-owned decision blocks only dependent work until answered.
 - Finding marked `user decision` -> ask whether to correct it in this task, stating its correction and estimate.
 
-## How a question to the user is written
+## What a question to the user contains
 
-- Question to the user -> plain message text, not a question tool (`AskUserQuestion`, `request_user_input`).
-- Question to the user -> one question per message; the next question only after the user answers the previous one.
-- Question to the user asking only for a single value (a ticket key, a path) or for consent to a named action that no finding or user-owned choice concerns -> one or two lines naming what is asked and what the answer changes; the layout below does not apply.
-- Other question to the user -> its message holds, in this order:
-  - heading line: the question's number of the total, the finding id when present, whether it is blocking or optional, and its subject
+- Question to the user asking only for a single value (a ticket key, a path) or for consent to a named action that no finding or user-owned choice concerns -> what is asked and what the answer changes; the list below does not apply.
+- Other question to the user -> contains all:
+  - its subject, the finding id when present, and whether it is blocking or optional
   - the requirement text it concerns, when present, quoted with its source locator, and the decisive code fact, when present, with its code locator
-  - each fact the applicable contract requires the question to state, as a list item labelled with that fact, established from code, the specification, the plan, or listed conventions; a fact that cannot be checked is marked as a hypothesis with the reason
-  - numbered options, each with its consequence; the recommended option, when one exists, first and marked as recommended
-  - a one-line closing ask
+  - each fact the applicable contract requires the question to state, established from code, the specification, the plan, or listed conventions; a fact that cannot be checked is marked as a hypothesis with the reason
+  - the options, each with its consequence, and which one is recommended, when one is
 
 ## How a normal-product task records decisions
 
