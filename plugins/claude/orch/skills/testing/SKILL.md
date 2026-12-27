@@ -10,7 +10,7 @@ description: Test selection and placement, visual verification of UI changes, an
 - Each §T1 rule applies to a new test and to each assertion or data-provider row a change adds to or rewrites in an existing test, judged as a test of its own.
 - The §T1 rules on regression cost and on framework wiring do not apply to the §T3 regression test of a defect.
 
-- Behavior whose regression costs none of money, persisted data, customer-visible state or output, concurrency safety, access control, or a contract another module relies on -> do not test it.
+- Behavior whose regression costs none of money, persisted data, user-visible state or output, concurrency safety, access control, a performance or resource limit the requirements state, or a contract another module relies on -> do not test it.
 - Test asserting only the framework wiring the code under test declares -> do not write it.
 - Test whose only assertions are calls on mocks of internal collaborators -> do not write it.
 - Test whose only assertions are that mocks were called, without the calls' arguments -> do not write it.

@@ -3,5 +3,5 @@
   "description": "Agent orchestration: Root scenarios and contracts, method skills, and the advisor, explorer, reviewer, verifier and worker agents.",
   "repository": "https://github.com/f0ska/orch",
   "icon": "./assets/icon.svg",
-  "version": "0.3.1"
+  "version": "0.3.2"
 }

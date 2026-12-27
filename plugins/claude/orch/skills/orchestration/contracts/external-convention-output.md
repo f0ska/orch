@@ -2,7 +2,7 @@
 
 ## Input
 
-- In a Git repository: a `getConfluencePage` or `getConfluenceContent` output, or other supported external convention evidence available as a complete source and a scoped projection.
+- In a Git repository: a convention page or file loaded from an external source, available as a complete source and a scoped projection.
 
 ## What Root receives
 
