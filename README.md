@@ -3,8 +3,6 @@
 An orchestration plugin for Claude Code and Codex. The main session agent, called Root, routes each task, hands
 design, implementation, checks and review to separate agents, and stays responsible for the result.
 
-Both packages are built from one set of sources; they differ only where the two harnesses do.
-
 ## Install
 
 Needs `git`, `python3` 3.11 or newer, `jq`, and `claude`, `codex` or both on `PATH`.
@@ -75,28 +73,10 @@ check = false                      # no question to GitHub about new releases; t
 
 When the external review fails, the internal reviewer does the work.
 
-## Architecture
+## How it works
 
-### Start of a session
-
-| Event | What the hook gives |
-|---|---|
-| Session start, Root | `agent-boundaries`, the scratch directory, the glossary, and the instruction to load `orchestration` |
-| Session start except after compaction, the user | a message about a newer release, an invalid settings file or updated Codex agents |
-| Subagent start, every subagent | `agent-boundaries` and the scratch directory |
-| After compaction, Root | the same as at the start, and the re-entry instruction |
-| After compaction, subagent | Claude Code: `agent-boundaries` and the instruction to reread its inputs; Codex runs no hook here |
-
-### Layers of the `orchestration` skill
-
-```text
-SKILL.md        chooses the scenario and names the contracts every task follows
-scenarios/*.md  which contract applies when, what must hold first, when the scenario ends
-contracts/*.md  input, rules and output of one operation
-glossary.md     shared terms
-```
-
-References go only downward, except that a scenario may name another one as its exit. Agents and method skills never refer to `orchestration`. `tools/check.py` enforces this.
+The plugin's start hooks give every agent its working rules, also after most context compactions, and tell you about a
+newer release, an invalid settings file or updated Codex agents.
 
 ### Scenarios
 
@@ -140,22 +120,9 @@ The plan and the ledger live in the scratch directory, so a task survives compac
 The other skills describe how to do the work: planning, design, review, testing, diagnosis, merge conflicts, writing
 agent instructions, auditing them. Project conventions override these methods, but not the orchestration contracts.
 
-## Development
+## Your own build
 
-```text
-src/plugin.toml   plugin name, agents, and the skills of each package
-src/skills/       skills
-src/agents/       one shared body per agent; model and effort for each harness in agents.toml
-src/assets/       the icon named in both plugin manifests
-src/hooks/        the start hooks: context for the agents, messages for the user
-src/scripts/      settings, scratch, update check and Codex agents, used by the hooks and the packaged texts
-tools/build.py    writes the packages and marketplace manifests; the result is ignored by Git on master
-tools/check.py    builds, then checks the packages and installs both in isolated profiles
-```
-
-The rules for changing the sources, checking and installing them are in `AGENTS.md`; agents read it on their own.
-
-To work with your own build, install it from a clone:
+To change the plugin, install it from a clone; `AGENTS.md` holds the source layout and the rules for changes:
 
 ```bash
 ./install.sh               # install, or update after changing src/ or pulling
@@ -165,20 +132,6 @@ To work with your own build, install it from a clone:
 Remove an installation from GitHub first; both use the name `orch`. Claude Code reads the build in place, so keep the
 folder where it is; every build takes effect in new sessions. Codex gets a copy. Such a build has no version and checks
 for no updates.
-
-### Release
-
-A push to `master` only runs the checks on GitHub. A pushed tag publishes a release; tag the current `master` once its
-checks have passed:
-
-```bash
-git tag v0.2.0
-git push origin v0.2.0
-```
-
-GitHub runs the checks, builds the packages with that version, puts them on the branch `release`, and publishes a
-GitHub release with the list of commits and an archive. The version lives only in the tag and must be greater than the
-previous one. If the run fails halfway, rerun it.
 
 ## License
 

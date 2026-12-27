@@ -1,6 +1,42 @@
 # Working on the orch plugin
 
-This repository is the only source of the harness that runs in Claude Code and Codex. Architecture and source layout: `README.md`.
+This repository is the only source of the harness that runs in Claude Code and Codex. What the plugin does for its user: `README.md`.
+
+## Source layout
+
+```text
+src/plugin.toml   plugin name, agents, and the skills of each package
+src/skills/       skills
+src/agents/       one shared body per agent; model and effort for each harness in agents.toml
+src/assets/       the icon named in both plugin manifests
+src/hooks/        the start hooks: context for the agents, messages for the user
+src/scripts/      settings, scratch, update check and Codex agents, used by the hooks and the packaged texts
+tools/build.py    writes the packages and marketplace manifests; the result is ignored by Git on master
+tools/check.py    builds, then checks the packages and installs both in isolated profiles
+```
+
+### What the start hooks give
+
+| Event | What the hook gives |
+|---|---|
+| Session start, Root | `agent-boundaries`, the scratch directory, the glossary, and the instruction to load `orchestration` |
+| Session start except after compaction, the user | a message about a newer release, an invalid settings file or updated Codex agents |
+| Subagent start, every subagent | `agent-boundaries` and the scratch directory |
+| After compaction, Root | the same as at the start, and the re-entry instruction |
+| After compaction, subagent | Claude Code: `agent-boundaries` and the instruction to reread its inputs; Codex runs no hook here |
+
+### Layers of the `orchestration` skill
+
+```text
+SKILL.md        chooses the scenario and names the contracts every task follows
+scenarios/*.md  which contract applies when, what must hold first, when the scenario ends
+contracts/*.md  input, rules and output of one operation
+glossary.md     shared terms
+```
+
+- References go only downward, except that a scenario may name another one as its exit.
+- Agents and method skills never refer to `orchestration`.
+- `tools/check.py` enforces both.
 
 ## Where to change what
 
@@ -27,4 +63,9 @@ This repository is the only source of the harness that runs in Claude Code and C
 - `./install.sh` changes the user's live harness -> run it only when the user agreed.
 - After `./install.sh` -> ask the user to start `codex` and trust the plugin's hooks, and tell them that until then Codex runs without the harness rules.
 - After a rebuild or `./install.sh` -> tell the user to restart open sessions.
-- Release = a tag `vX.Y.Z` on `master`, pushed as `README.md` "Release" describes.
+
+## How to release
+
+- Release = a pushed tag `vX.Y.Z` on the current `master`, greater than the previous one; GitHub then builds and publishes both packages with that version.
+- Tag -> only after the GitHub checks of that `master` commit passed.
+- Release run failed halfway -> rerun it.
