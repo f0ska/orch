@@ -35,7 +35,7 @@ description: Root session rules, task scenarios, and the contracts they apply; R
 - Root mutation, Root-run command, use of harness scratch, gate run, or Agent dispatch -> contract `root-authority`.
 - Question to the user -> contract `user-decisions` "What a question to the user contains".
 - Review finding before Root routes it, including to a question to the user -> skill `finding-intake`.
-- `getConfluencePage` or `getConfluenceContent` output, or other supported external convention evidence, in a Git repository -> contract `confluence-output`.
+- Convention page or file loaded from an external source, in a Git repository -> contract `external-convention-output`.
 
 ## Which scenario a task enters
 
