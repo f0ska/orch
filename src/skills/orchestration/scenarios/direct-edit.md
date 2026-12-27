@@ -12,7 +12,7 @@
 - Staged edit -> contract `verification`.
 - Staged edit without sufficient review -> contract `semantic-review`.
 - Verification, check, or review result -> contract `findings`.
-- Before another correction following a finding or failed check -> contract `stop-loss`.
+- Accepted finding or failed check, before its correction or a question to the user about it -> contract `stop-loss`.
 
 ## What must hold before
 
@@ -25,4 +25,4 @@
 
 ## When the scenario ends
 
-- Revised approach no longer qualifies for direct edit or the user accepts the normal-product proposal -> stop direct mutation, keep the edits made, then scenario `normal-product`, entering phase planning.
+- Stop-loss has not fired and the revised approach no longer qualifies for direct edit, or the user accepts the normal-product proposal -> stop direct mutation, keep the edits made, then scenario `normal-product`, entering phase planning.
