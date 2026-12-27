@@ -30,7 +30,7 @@
 | Field | Content |
 |---|---|
 | `committed_task_target` | direct edit -> `none`; `Git operation` -> each resulting commit containing a Root reconciliation; normal-product task -> the ordered task commit OIDs, or `none` |
-| `task_source` | direct edit or `Git operation` -> every user message requesting it, and each user answer bounding it with its question (ids `U1`, `U2`, …), verbatim, labeled quoted, and the absolute path of each saved source text (ticket, epic, or specification snapshot) they reference; normal-product task -> absolute path of an exact readable snapshot of the ticket, or for a ticketless task of the original request, with each `task-source amendment` |
+| `task_source` | direct edit or `Git operation` -> every user message requesting it, and each user answer bounding it with its question (ids `U1`, `U2`, …), verbatim, labeled quoted, and the absolute path of each saved source text (ticket, epic, or specification snapshot) they reference; normal-product task -> absolute path of an exact readable snapshot of the `specification` with each `task-source amendment` |
 | `conventions` | direct edit or `Git operation` -> each convention source Root loaded for the work, excluding orchestration skills; normal-product task -> each applicable plan-listed repository convention; one line per source: for a file, its absolute path, plus section locator when it has one; otherwise its verbatim wording, labeled quoted, with its source locator; and, when it has them, its scope / conditions; or `none` |
 | `product_evidence` | required current literal product evidence (inline or absolute path), or `none` |
 

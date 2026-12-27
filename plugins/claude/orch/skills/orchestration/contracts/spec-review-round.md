@@ -2,10 +2,11 @@
 
 ## Input
 
-- `draft.md`, `snapshot.md`, and `evidence.md` when present, in the ticket's task scratch.
+- `draft.md`, `snapshot.md`, and `evidence.md` when present, in the task scratch of the repository the `specification` concerns.
 
 ## When review is required
 
+- `specification channel` is the conversation with the user -> review the draft once, before the first question; the three rules below do not apply.
 - Review the first draft for a given set of requirements.
 - Under unchanged requirements, a revision that adds substantive content beyond accepted corrections or removes a validated conclusion -> review the revision.
 - Other revisions under unchanged requirements retain review coverage.
@@ -14,8 +15,8 @@
 ## Who reviews
 
 - Each round dispatches a fresh reviewer for each of the `required lanes` of `review kind` `spec`, in parallel.
-- `internal lane` -> `orch:reviewer` with `worktree=<ticket repository absolute path>` and `review_brief=<internal brief absolute path>`.
-- `external lane` -> the `external review agent` with `mode=spec`, `cwd=<ticket repository absolute path>`, and `review_brief=<external brief absolute path>`.
+- `internal lane` -> `orch:reviewer` with `worktree=<absolute path of that repository>` and `review_brief=<internal brief absolute path>`.
+- `external lane` -> the `external review agent` with `mode=spec`, `cwd=<absolute path of that repository>`, and `review_brief=<external brief absolute path>`.
 
 ## How to brief a round
 
