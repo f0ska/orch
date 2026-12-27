@@ -25,7 +25,7 @@ codex plugin add orch@orch
 
 Then start `codex` and answer "Hooks need review": Codex runs the plugin's hooks only after you trust them, and again
 after every update. Until then sessions start without the harness rules; `codex exec` does so without a warning. The
-first trusted start puts the five agents into the Codex home, `~/.codex/agents/orch-*.toml`; restart Codex to use them.
+first trusted start puts the five agents in `$CODEX_HOME/agents` (default `~/.codex/agents`). Restart Codex to use them.
 Every `orch-*.toml` there belongs to the plugin, which overwrites or removes it, so name your own agents differently.
 
 ### Update
@@ -49,13 +49,8 @@ claude plugin marketplace remove orch
 
 codex plugin remove orch@orch
 codex plugin marketplace remove orch
-rm ~/.codex/agents/orch-*.toml
+rm -f -- "${CODEX_HOME:-$HOME/.codex}"/agents/orch-*.toml
 ```
-
-### Personal policy
-
-The plugin holds no personal policy. Whether agents may commit, push, use `sudo` or connect over SSH belongs in your
-own `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. Such permission reaches only Root: subagents never commit or push.
 
 ## Settings
 
