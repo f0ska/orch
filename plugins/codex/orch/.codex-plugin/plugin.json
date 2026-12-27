@@ -2,5 +2,10 @@
   "name": "orch",
   "description": "Agent orchestration: Root scenarios and contracts, method skills, and the advisor, explorer, reviewer, verifier and worker agents.",
   "repository": "https://github.com/f0ska/orch",
-  "version": "0.3.0"
+  "interface": {
+    "displayName": "orch",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  },
+  "version": "0.3.1"
 }
