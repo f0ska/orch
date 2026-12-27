@@ -1,4 +1,4 @@
-<img src="src/assets/icon.svg" alt="" width="96" height="96">
+<img src="src/assets/icon.svg" alt="" width="128" height="128" align="right">
 
 # orch
 
