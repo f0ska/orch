@@ -1,6 +1,4 @@
-<img src="src/assets/icon.svg" alt="" width="128" height="128" align="right">
-
-# orch
+# <img src="src/assets/icon.svg" alt="" width="40" height="40" align="absmiddle"> orch
 
 An orchestration plugin for Claude Code and Codex. The main session agent, called Root, routes each task, hands
 design, implementation, checks and review to separate agents, and stays responsible for the result.
