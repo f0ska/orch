@@ -35,7 +35,7 @@
 
 ## How the result is read
 
-- Review that leaves a plan section or listed convention unread, or a fact that can change its conclusion unverified -> the required design review is incomplete.
+- Review that leaves a plan section or an applicable listed convention unread, or a fact that can change its conclusion unverified -> the required design review is incomplete.
 - Incomplete design review -> obtain the missing evidence and renew the review, or report the exact gap and stop plan acceptance.
 - `internal lane` unavailable while required -> stop plan acceptance and report the capability gap.
 

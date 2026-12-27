@@ -99,6 +99,6 @@ description: "Boundaries of Root and every delegated agent: authorization, secre
 ## Sandbox
 
 - Command that only the sandbox blocked is not a denied action, and sandbox escalation is not privilege elevation.
-- Permitted command that writes the repository's `.git` directory -> run it with `sandbox_permissions: "require_escalated"`.
+- Permitted command that writes the repository's `.git` directory, when the sandbox makes that directory read-only and the approval policy allows escalation -> run it with `sandbox_permissions: "require_escalated"`.
 - Never produce a permitted `.git` write's result outside the repository's `.git` directory to avoid escalation.
 <!-- /harness -->
