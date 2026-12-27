@@ -46,9 +46,9 @@ description: Root session rules, task scenarios, and the contracts they apply; R
 - `brief review` -> scenario `direct-review`.
 - `brief review` -> no other scenario governs it.
 - User asks to run the review of the active direct edit outside a `brief review` -> continue scenario `direct-edit` through disposition of the review findings.
-- Other user-requested review, validation, or approval with a `READY`/`NOT READY` outcome for an existing bounded target (diff, commit or range, patch, or named-path content), other than a spec-clarification draft -> scenario `direct-review`.
+- Other user-requested review, validation, or approval with a `READY`/`NOT READY` outcome for an existing bounded target (diff, commit or range, patch, or named-path content), other than a spec-clarification draft or a `specification` reviewed for implementation readiness -> scenario `direct-review`.
 - Review of an active normal-product task -> scenario `direct-review` leaves that task's lifecycle and required assurance in force.
-- User request outside a `brief review` to analyze a ticket specification for implementation readiness, or to draft, review, or publish questions or corrections for its owner -> scenario `spec-clarification`.
+- User request outside a `brief review` to analyze a `specification` for implementation readiness, or to draft, review, or publish questions or corrections for its owner -> scenario `spec-clarification`.
 - Normal-product task -> scenario `normal-product`.
 - Other user task that mutates no repository content outside harness scratch, including diagnosis and open-ended audit or improvement analysis without a readiness verdict -> scenario `non-mutating`.
 
@@ -69,7 +69,7 @@ description: Root session rules, task scenarios, and the contracts they apply; R
 
 - Confirmed `task-source deviation` closes only by a correction of the plan or implementation, or by a `task-source amendment` recording it, with that amendment's locator.
 - Confirmed `task-source deviation` -> no other closure rule and no other precondition for asking applies to it.
-- Confirmed `task-source deviation` in a task with a ticket that a recorded user decision accepts -> ask the user whether to correct it or record it in a `task-source amendment`.
+- Confirmed `task-source deviation` accepted by a user who is not the `requirements owner`, without a `task-source amendment` -> ask the user whether to correct it or record it in a `task-source amendment`.
 
 ## What to do after compaction
 

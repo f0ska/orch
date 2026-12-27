@@ -42,7 +42,7 @@
 
 ## How a normal-product task records decisions
 
-- Changed requirement or accepted task-source deviation -> record the `task-source amendment` and reference it from **Task**.
+- Changed requirement or accepted task-source deviation -> record the `task-source amendment`, add it verbatim to the saved snapshot of the `specification`, and reference it from **Task**.
 - Implementation decision -> record it in the applicable slice or shared design under `implementation-planning` §P1.
 - User-provided convention -> register it in **Canonical conventions**.
 - Accepted risk -> state the actual failure scenario and accepted consequences in **Risks**.

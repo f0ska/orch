@@ -12,7 +12,7 @@ description: Canonical implementation plan, source references, slice authority, 
 ### What makes a plan executable
 
 - The complete plan consists of **Task**, **Canonical conventions** and **Implementation slices**, plus **Design** and **Risks** only where applicable.
-- **Task** gives a short title, exact worktree root and scoped paths to the request or ticket, amendments and linked requirements.
+- **Task** gives a short title, exact worktree root and scoped paths to the request or specification, amendments and linked requirements.
 - Ambiguous scope or acceptance criterion -> add the settled interpretation beside its reference.
 - **Canonical conventions** lists each applicable scope as `source → scope → consumers=<value>` under §P2.
 - Convention source = `path#section` for a readable file, otherwise its locator and labeled verbatim wording.

@@ -22,8 +22,7 @@
 - Ask for review of the proposed plan against `task_source` and all applicable conventions listed in the plan.
 - Ask for blocking and optional findings and what the reviewer could not verify, without an overall verdict.
 - Write the `phase` field: `initial` or `post-start`.
-- Task with a ticket -> use an exact readable snapshot of the ticket with each `task-source amendment`.
-- Ticketless task -> use a readable verbatim snapshot of the original request with each `task-source amendment`.
+- `task_source` -> an exact readable snapshot of the `specification` with each `task-source amendment`.
 - Every required lane of one design review -> the same brief.
 - Use only source artifacts authorized for the review lane.
 - Exclude prior findings, prior conclusions, and Advisor reasoning from the brief.

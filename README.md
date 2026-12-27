@@ -106,7 +106,7 @@ References go only downward, except that a scenario may name another one as its 
 | A change without dependent steps or architectural effect, or only to agent instructions | `direct-edit`: Root edits, then checks and review |
 | A change with dependent steps, new or changed architecture, or integration into it | `normal-product`: planning, implementation, acceptance |
 | A verdict on an existing change | `direct-review` |
-| Readiness of a ticket's specification | `spec-clarification` |
+| Readiness of a specification | `spec-clarification` |
 | Merge, rebase, cherry-pick, revert | `git-operation` |
 | A diagnostic or recovery action that changes state | `probe` |
 
