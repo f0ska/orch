@@ -30,6 +30,7 @@
   - current obligations/next authorized action
   - accepted-plan path/state
   - active assignments/findings/gate obligations
+  - the stop-loss line of each correction
   - resource claims
   - active probe recovery
   - current `staged-state READY` identity when applicable
@@ -37,7 +38,7 @@
   - semantic-review applicability
 - Stale `staged-state READY` -> clear it from the ledger.
 - Active assignment state retains owner, slice identity, authorized scope, live blocker/remaining work, and pending mutation/runtime owner.
-- Remove fixed/disproved findings.
+- Remove fixed/disproved findings, but keep the stop-loss line of each correction made.
 - Each open question identifies its owner and the work it blocks, if any.
 
 ## How `committed_task_target` changes

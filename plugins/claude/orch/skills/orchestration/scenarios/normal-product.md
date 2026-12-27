@@ -17,7 +17,7 @@
 - Unresolved choice that may be user-owned, other than a verification or review finding -> contract `user-decisions`.
 - Finding marked `user decision` that contract `findings` leaves in state question, Advisor-returned finding marked `user decision`, or Advisor-returned user-owned question -> contract `user-decisions`, before asking the user.
 - Environment repair that may affect prior gate evidence -> contract `verification` "When evidence is current".
-- Before another correction following a finding or failed check -> contract `stop-loss`.
+- Accepted finding or failed check, before its correction or a question to the user about it -> contract `stop-loss`.
 
 ### In phase planning
 
