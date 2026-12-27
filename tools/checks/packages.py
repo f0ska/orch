@@ -28,6 +28,13 @@ CODEX_LINES = {
     ),
 }
 
+# Each harness names the plugin's icon in its own manifest fields.
+ICON = "./assets/icon.svg"
+ICON_FIELDS = {
+    "claude": {"icon": ICON},
+    "codex": {"interface": {"displayName": "orch", "logo": ICON, "composerIcon": ICON}},
+}
+
 
 def generated_files(root):
     return {path.relative_to(root).as_posix(): path.read_bytes()
@@ -125,6 +132,14 @@ def without_codex_passages(path, text):
     return text
 
 
+def without_icon(manifest, harness):
+    data = json.loads(manifest)
+    for key, value in ICON_FIELDS[harness].items():
+        if data.pop(key, None) != value:
+            raise CheckFailure(f"{harness} plugin.json: {key} must be {value}")
+    return data
+
+
 def check_differences():
     errors = [f"agent {name}: {error}" for name in AGENTS for error in agent_errors(name)]
     claude = {path: text for path, text in CLAUDE.files().items()
@@ -133,8 +148,13 @@ def check_differences():
     codex[".claude-plugin/plugin.json"] = codex.pop(".codex-plugin/plugin.json", "")
     for path in sorted(claude.keys() ^ codex.keys()):
         errors.append(f"{path}: only in the {'Claude' if path in claude else 'Codex'} package")
+    if ICON.removeprefix("./") not in claude.keys() & codex.keys():
+        errors.append(f"{ICON}: missing from a package")
     for path in sorted(claude.keys() & codex.keys()):
-        if path == "hooks/hooks.json":
+        if path == ".claude-plugin/plugin.json":
+            same = without_icon(claude[path], "claude") == without_icon(codex[path], "codex")
+            found = [] if same else ["differs in more than the icon fields"]
+        elif path == "hooks/hooks.json":
             # Each hook script takes the harness name as its first argument.
             same = json.loads(claude[path]) == json.loads(codex[path].replace('.sh\\" codex ', '.sh\\" claude '))
             found = [] if same else ["differs in more than the harness argument"]

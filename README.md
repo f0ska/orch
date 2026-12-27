@@ -1,3 +1,5 @@
+<img src="src/assets/icon.svg" alt="" width="96" height="96">
+
 # orch
 
 An orchestration plugin for Claude Code and Codex. The main session agent, called Root, routes each task, hands
@@ -146,6 +148,7 @@ agent instructions, auditing them. Project conventions override these methods, b
 src/plugin.toml   plugin name, agents, and the skills of each package
 src/skills/       skills
 src/agents/       one shared body per agent; model and effort for each harness in agents.toml
+src/assets/       the icon named in both plugin manifests
 src/hooks/        the start hooks: context for the agents, messages for the user
 src/scripts/      settings, scratch, update check and Codex agents, used by the hooks and the packaged texts
 tools/build.py    writes the packages and marketplace manifests; the result is ignored by Git on master

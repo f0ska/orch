@@ -24,6 +24,7 @@ SRC = REPO / "src"
 HARNESSES = ("claude", "codex")
 LICENSE_FILES = ("LICENSE", "NOTICE.md")
 AGENT_SEPARATOR = {"claude": ":", "codex": "-"}
+ICON = "./assets/icon.svg"
 
 SPAN_RE = re.compile(r"`([^`\n]+)`")
 FILE_NAME_PREFIXES = ("contract ", "scenario ")
@@ -118,6 +119,10 @@ class Package:
 
     def plugin_manifest(self, version):
         data = {key: self.plugin[key] for key in ("name", "description", "repository")}
+        if self.harness == "claude":
+            data["icon"] = ICON
+        else:
+            data["interface"] = {"displayName": self.plugin["name"], "logo": ICON, "composerIcon": ICON}
         return manifest(data if version is None else {**data, "version": version})
 
     def files(self, agents, version):
@@ -127,7 +132,7 @@ class Package:
         for skill in self.skills:
             for path in source_files(SRC / "skills" / skill):
                 files[path.relative_to(SRC)] = self.source(path)
-        for directory in ("hooks", "scripts"):
+        for directory in ("assets", "hooks", "scripts"):
             for path in source_files(SRC / directory):
                 files[path.relative_to(SRC)] = self.source(path)
         files[Path("hooks/hooks.json")] = self.hooks()
