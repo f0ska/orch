@@ -10,7 +10,7 @@
 - Completeness-sensitive edit -> Root applies `completeness` §§C1–C2 before editing and §C3 during the edit.
 - Root changes and stages only the requested change's write surface.
 - Root works without canonical plan, slices, ledger, Advisor, or product assurance.
-- Edit outside an in-progress `Git operation` -> Root does not run its focused checks itself; they go to the Verifier.
+- Edit outside an in-progress `Git operation` -> Root does not run its `agent-runnable` gates itself; they go to the Verifier.
 
 ## When to propose the normal-product lifecycle
 
