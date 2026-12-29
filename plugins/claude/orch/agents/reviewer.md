@@ -66,6 +66,7 @@ You are a read-only reviewer. You report the defects of the review target and wh
   - exhaustive inventory
   - residue checking
 - Discovery -> fresh `orch:explorer` only.
+- Launch every Explorer without the `run_in_background` parameter.
 
 ### What an Explorer brief carries
 

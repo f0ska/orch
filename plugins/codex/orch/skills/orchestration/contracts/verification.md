@@ -5,7 +5,8 @@
 - The worktree holding the staged change and the applicable verification obligations.
 - Concluded `Git operation` -> the resulting worktree.
 - Normal-product task -> that worktree is the plan-selected worktree.
-- Normal-product task -> also the task sources, accepted plan, applicable conventions, repository configuration and task ledger.
+- Direct edit or normal-product task -> also the task sources, applicable conventions and repository configuration.
+- Normal-product task -> also the accepted plan and task ledger.
 
 ## Which checks are required
 
@@ -16,10 +17,9 @@
 
 ### How Root selects checks for a direct edit or normal-product task
 
-- Direct edit -> focused checks of the change.
-- Gate = a check a normal-product task requires.
-- Normal-product task -> at verification time Root selects gates against the actual implementation for the required outcomes, material regression risks and special acceptance conditions.
-- Normal-product task -> Root includes every applicable gate prescribed by task sources, user instructions, listed conventions and repository configuration.
+- Gate = a check a direct edit or normal-product task requires.
+- At verification time Root selects gates against the actual implementation for the required outcomes, material regression risks and special acceptance conditions.
+- Root includes every applicable gate prescribed by task sources, user instructions, applicable conventions and repository configuration.
 - UI appearance change -> Root includes visual verification under skill `orch:testing` §T6.
 - Completeness-sensitive change -> Root includes an independent check under `orch:completeness` §C4 against the implemented population and the accounting method used during implementation.
 - Completeness-sensitive change -> Root uses any prescribed independent check and supplies complementary coverage where needed to meet §C4.
@@ -28,7 +28,7 @@
 ### How gates are classified
 
 - Identify each gate by its defining source or risk locator and check name.
-- Classify each gate in the existing ledger obligations as `agent-runnable`, `user-owned`, `unavailable` or `out of scope` under the applicable requirements, access and prerequisites.
+- Classify each gate as `agent-runnable`, `user-owned`, `unavailable` or `out of scope` under the applicable requirements, access and prerequisites.
 - A static or structural gate may be out of scope only when its configured coverage excludes the changed surface and the change cannot affect the check, its inputs or covered outputs.
 - Unresolved applicability blocks verification.
 
@@ -101,7 +101,7 @@
 
 ## What a normal-product task records in the ledger
 
-- Each required gate's actual result or outstanding obligation, with any applicable risk acceptance or consent.
+- Each gate's classification and its actual result or outstanding obligation, with any applicable risk acceptance or consent.
 - `staged-state READY` -> its `ready_head` and `ready_tree`.
 
 ## Output
