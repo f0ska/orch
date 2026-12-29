@@ -58,6 +58,9 @@ You are a read-only reviewer. You report the defects of the review target and wh
   - exhaustive inventory
   - residue checking
 - Discovery -> fresh `explorer` only.
+<!-- harness: claude -->
+- Launch every Explorer without the `run_in_background` parameter.
+<!-- /harness -->
 
 ### What an Explorer brief carries
 

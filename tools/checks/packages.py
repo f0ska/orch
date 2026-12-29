@@ -27,6 +27,10 @@ CODEX_LINES = {
         "- Every `orch-reviewer` invocation includes the literal line `Use orch-explorer sub-agents for discovery.`",
     ),
 }
+# Lines that only the Claude package holds in the body of an agent.
+CLAUDE_AGENT_LINES = {
+    "reviewer": ("- Launch every Explorer without the `run_in_background` parameter.",),
+}
 
 # Each harness names the plugin's icon in its own manifest fields.
 ICON = "./assets/icon.svg"
@@ -96,6 +100,7 @@ def agent_errors(name):
     descriptions = claude.pop("description", ""), codex.pop("description", "")
     if not all(descriptions) or not claude_body.strip() or not codex_body.strip():
         errors.append("empty description or body")
+    claude_body = without_lines(claude_body, CLAUDE_AGENT_LINES.get(name, ()), f"agent {name}: the Claude package")
     errors += differences(claude_body, codex_body)
     errors += differences(*descriptions)
     skills = claude.pop("skills", [])
@@ -125,9 +130,13 @@ def without_codex_passages(path, text):
         text, count = re.subn(rf"^{re.escape(heading)}\n.*?(?=^## |\Z)", "", text, flags=re.DOTALL | re.MULTILINE)
         if count != 1:
             raise CheckFailure(f"{path}: {count} sections {heading!r} in the Codex package")
-    for line in CODEX_LINES.get(path, ()):
+    return without_lines(text, CODEX_LINES.get(path, ()), f"{path}: the Codex package")
+
+
+def without_lines(text, lines, where):
+    for line in lines:
         if text.splitlines().count(line) != 1:
-            raise CheckFailure(f"{path}: the Codex package must hold one line {line!r}")
+            raise CheckFailure(f"{where} must hold one line {line!r}")
         text = text.replace(f"{line}\n", "")
     return text
 
