@@ -17,7 +17,6 @@ AGENT_SETTINGS = {
     "claude": {"model", "effort", "color"},
     "codex": {"model", "model_reasoning_effort", "nickname_candidates"},
 }
-LONG_COMMANDS_AGENTS = ("verifier", "worker")
 
 # Passages that only the Codex package holds: a whole section, or whole lines.
 CODEX_SECTIONS = {"skills/agent-boundaries/SKILL.md": "## Sandbox"}
@@ -28,8 +27,16 @@ CODEX_LINES = {
     ),
 }
 # Lines that only the Claude package holds in the body of an agent.
+BACKGROUND_LINES = (
+    "- Long command and other assigned work that does not depend on its result -> "
+    "launch the command with `run_in_background: true` and do that work while it runs.",
+    "- Command running in the background and no other assigned work left -> "
+    "end your turn without a tool call; the completion notification resumes you.",
+)
 CLAUDE_AGENT_LINES = {
     "reviewer": ("- Launch every Explorer without the `run_in_background` parameter.",),
+    "verifier": BACKGROUND_LINES,
+    "worker": BACKGROUND_LINES,
 }
 
 # Each harness names the plugin's icon in its own manifest fields.
@@ -103,9 +110,6 @@ def agent_errors(name):
     claude_body = without_lines(claude_body, CLAUDE_AGENT_LINES.get(name, ()), f"agent {name}: the Claude package")
     errors += differences(claude_body, codex_body)
     errors += differences(*descriptions)
-    skills = claude.pop("skills", [])
-    if skills != (["orch:long-commands"] if name in LONG_COMMANDS_AGENTS else []):
-        errors.append(f"unexpected preloaded skills {skills}")
     for harness, settings in (("claude", claude), ("codex", codex)):
         if settings.keys() != AGENT_SETTINGS[harness]:
             errors.append(f"unexpected {harness} settings {sorted(settings)}")
@@ -151,8 +155,7 @@ def without_icon(manifest, harness):
 
 def check_differences():
     errors = [f"agent {name}: {error}" for name in AGENTS for error in agent_errors(name)]
-    claude = {path: text for path, text in CLAUDE.files().items()
-              if not path.startswith(("agents/", "skills/long-commands/"))}
+    claude = {path: text for path, text in CLAUDE.files().items() if not path.startswith("agents/")}
     codex = {path: text for path, text in CODEX.files().items() if not path.startswith("agents/")}
     codex[".claude-plugin/plugin.json"] = codex.pop(".codex-plugin/plugin.json", "")
     for path in sorted(claude.keys() ^ codex.keys()):

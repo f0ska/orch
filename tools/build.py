@@ -105,11 +105,7 @@ class Package:
         settings = metadata[self.harness]
         if self.harness == "claude":
             lines = ["---", f"name: {name}", f"description: {description}"]
-            for key, value in settings.items():
-                if key == "skills":
-                    lines += ["skills:", *(f"  - {self.skill_name(skill, where)}" for skill in value)]
-                else:
-                    lines.append(f"{key}: {value}")
+            lines += [f"{key}: {value}" for key, value in settings.items()]
             return f"{name}.md", "\n".join([*lines, "---", "", body])
         registered = self.agent_name(name)
         lines = [f"name = {quoted(registered)}", f"description = {description}"]

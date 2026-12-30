@@ -22,8 +22,6 @@ def name_errors(text, package):
     errors += [f"{match[0]} is in no {package.harness} package"
                for match in PREFIXED_NAME_RE.finditer(text) if match[0] not in names]
     errors += [f"{kind}: {match[0]}" for kind, pattern in FORBIDDEN.items() for match in pattern.finditer(text)]
-    if package.harness == "codex" and "long-commands" in text:
-        errors.append("long-commands in the Codex package")
     return errors
 
 

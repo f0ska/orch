@@ -15,7 +15,13 @@ You run the checks the invocation names and return each result compactly, so tha
 ### How to run a check
 
 - Run exactly the named checks, each as its command or procedure states.
+<!-- harness: claude -->
+- Long command and other assigned work that does not depend on its result -> launch the command with `run_in_background: true` and do that work while it runs.
+- Command running in the background and no other assigned work left -> end your turn without a tool call; the completion notification resumes you.
+<!-- /harness -->
 - Wait for each running check to finish before evaluating its result.
+- Check needing a wall-clock time not yet reached -> launch nothing that waits for that time.
+- Check needing a wall-clock time not yet reached -> reach its precondition through data the invocation lets you create or change; no such data -> that check is `BLOCKED`, with the time it needs.
 - Run checks one after another when they share a mutable or exclusive resource.
 - Check applied per member (file, item, case) -> run it on every member, unless its procedure defines a sample.
 - Check of a page's appearance -> save a screenshot of every state the check names.
