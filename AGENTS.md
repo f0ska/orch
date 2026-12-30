@@ -13,6 +13,7 @@ src/hooks/        the start hooks: context for the agents, messages for the user
 src/scripts/      settings, scratch, update check and Codex agents, used by the hooks and the packaged texts
 tools/build.py    writes the packages and marketplace manifests; the result is ignored by Git on master
 tools/check.py    builds, then checks the packages and installs both in isolated profiles
+tools/session-audit.py  lists places worth reading in recorded Claude Code sessions, for harness audits
 ```
 
 ### What the start hooks give
