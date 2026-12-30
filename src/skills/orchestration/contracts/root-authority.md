@@ -53,7 +53,6 @@
 ## What every invocation includes and excludes
 
 <!-- harness: codex -->
-- Launch every subagent with parent-conversation inheritance disabled.
 - Every `reviewer` invocation includes the literal line `Use explorer sub-agents for discovery.`
 <!-- /harness -->
 - Supply every canonical input and invocation field required by the selected role contract plus the bounded objective and only genuinely new delta/evidence not yet recorded in canonical state.

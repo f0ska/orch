@@ -48,6 +48,9 @@ description: "Boundaries of Root and every delegated agent: authorization, secre
 
 - No agent passes model, effort, or tool overrides when launching, continuing, retrying, or redispatching a user-defined agent.
 - The user-defined agent's definition owns its runtime configuration.
+<!-- harness: codex -->
+- Launch every subagent with parent-conversation inheritance disabled.
+<!-- /harness -->
 
 ## Project conventions and the harness
 

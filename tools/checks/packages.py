@@ -21,8 +21,10 @@ AGENT_SETTINGS = {
 # Passages that only the Codex package holds: a whole section, or whole lines.
 CODEX_SECTIONS = {"skills/agent-boundaries/SKILL.md": "## Sandbox"}
 CODEX_LINES = {
-    "skills/orchestration/contracts/root-authority.md": (
+    "skills/agent-boundaries/SKILL.md": (
         "- Launch every subagent with parent-conversation inheritance disabled.",
+    ),
+    "skills/orchestration/contracts/root-authority.md": (
         "- Every `orch-reviewer` invocation includes the literal line `Use orch-explorer sub-agents for discovery.`",
     ),
 }
