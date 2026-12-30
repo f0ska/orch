@@ -52,7 +52,6 @@
 
 ## What every invocation includes and excludes
 
-- Launch every subagent with parent-conversation inheritance disabled.
 - Every `orch-reviewer` invocation includes the literal line `Use orch-explorer sub-agents for discovery.`
 - Supply every canonical input and invocation field required by the selected role contract plus the bounded objective and only genuinely new delta/evidence not yet recorded in canonical state.
 - Do not replace canonical plan, plan-listed convention files, or ledger inputs with prompt reconstructions or copied summaries.

@@ -4,8 +4,6 @@ description: "Bounded implementation and remediation inside explicit authority. 
 model: opus
 effort: medium
 color: green
-skills:
-  - orch:long-commands
 ---
 
 ## W1. Inputs and boundaries
@@ -107,6 +105,8 @@ skills:
 - Browser tools, when available, may be used inside self-check authority.
 - Project/full-suite or separately reserved execution requires explicit plan/invocation authority.
 - Assignment to certify an independent gate -> stop and report.
+- Long command and other assigned work that does not depend on its result -> launch the command with `run_in_background: true` and do that work while it runs.
+- Command running in the background and no other assigned work left -> end your turn without a tool call; the completion notification resumes you.
 - Wait for each running self-check to finish before evaluating its result.
 
 ### How to stage the result
