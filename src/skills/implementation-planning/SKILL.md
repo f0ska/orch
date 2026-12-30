@@ -46,11 +46,11 @@ description: Canonical implementation plan, source references, slice authority, 
 - Leave Worker-owned choices to the Worker.
 - **Risks** holds evidence-backed hazards affecting execution or acceptance, one short entry per risk with its trigger, consequence and locator.
 
-### How a plan justifies an architecture change
+### How a plan justifies its architecture
 
-- `Systemic problem` = a problem that corrections inside the current architecture leave unresolved: a recorded class of defects, a recurring maintenance cost, or an unmet requirement.
-- Plan that changes existing architecture -> **Design** holds one row per changed architectural decision: `current decision -> systemic problem it causes, with locator -> locator of the new decision`.
-- Architectural decision without a `systemic problem`, whose change no requirement source names -> the plan keeps it and corrects its defects locally.
+- `Systemic problem` = a problem that correcting or extending what the project has leaves unresolved: a recorded class of defects, a recurring maintenance cost, or an unmet requirement.
+- Architectural decision of the plan -> it differs from what the project has for the same purpose only as far as a requirement source or a `systemic problem` requires.
+- **Design** holds one row per architectural decision that differs from what the project has: `what the project has for the same purpose, with locator, or none -> requirement or systemic problem that a smaller difference leaves unmet, with locator -> locator of the new decision`.
 - Plan that changes existing architecture or refactors -> **Design** holds one row per typical developer task on the affected code: `task -> what the developer reads and writes today -> what the developer reads and writes after`.
 
 ### What supports an obligation

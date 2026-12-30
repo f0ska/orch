@@ -17,7 +17,7 @@ description: Review the technical solution proposed in a plan against the task r
 
 - A proven deviation from the task source is a design defect.
 - A missing decision is a design defect when the affected parts cannot meet a requirement together without settling a shared obligation.
-- A changed architectural decision that `implementation-planning` §P1 keeps is a design defect.
+- An architectural decision that differs from what the project has is a design defect when its **Design** row under `implementation-planning` §P1 is missing or a smaller difference would settle the requirement or systemic problem that row names.
 - A `structural element` that is a `plan addition` (`implementation-planning` §P1) is a design defect.
 - A typical developer task that the design makes harder without a requirement that needs it is a design defect.
 - A refactoring that makes no typical developer task simpler is a design defect.
