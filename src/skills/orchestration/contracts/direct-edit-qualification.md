@@ -7,7 +7,7 @@
 ## When direct edit qualifies
 
 - Direct edit qualifies, before implementation mutation under a normal-product plan, when the requested change requires none of:
-  - an ordered sequence of dependent changes
+  - an ordered sequence of dependent changes: a later change can be judged correct only once an earlier one is known to work, also when the task source prescribes every change, one commit or checks only at the end
   - design of new architecture
   - a change to existing architecture: ownership, interfaces, dependency direction, or invariants
   - integration into existing architecture through a new dependency between modules, a new entry point, or a new contract
@@ -18,8 +18,11 @@
 
 ## When a normal-product plan is created instead
 
-- Unless the user accepted the normal-product proposal, Root states to the user before creating a plan which "requires none of" item the change requires, with its code locator, or, for design of new architecture, the locator of the task source requiring it.
-- Root cannot state a "requires none of" item with its code locator, or, for design of new architecture, the locator of the task source requiring it -> the change requires none of the "requires none of" items.
+- Locator of an ordered sequence of dependent changes = the dependent changes in their order, with the result to check between them.
+- Locator of design of new architecture = the locator of the task source requiring it.
+- Locator of another "requires none of" item = its code locator.
+- Unless the user accepted the normal-product proposal, Root states to the user before creating a plan which "requires none of" item the change requires, with its locator.
+- Root cannot state a "requires none of" item with its locator -> the change requires none of the "requires none of" items.
 
 ## What to do when a task with a normal-product plan qualifies for direct edit
 
